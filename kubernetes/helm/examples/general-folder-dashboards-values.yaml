@@ -1,0 +1,22 @@
+# Organization-level dashboards are provisioned into Grafana's built-in General
+# folder. Dashboards nested under folders continue to be provisioned into that
+# managed Grafana folder.
+organizations:
+  - name: "MyOrg"
+    dashboards:
+      - name: "Overview"
+        jsonModel:
+          panels: []
+          schemaVersion: 39
+      - name: "Cluster Overview"
+        configMapRef:
+          name: "cluster-dashboard"
+          key: "dashboard.json"
+
+    folders:
+      - name: "Services"
+        dashboards:
+          - name: "API Overview"
+            configMapRef:
+              name: "api-dashboard"
+              key: "dashboard.json"

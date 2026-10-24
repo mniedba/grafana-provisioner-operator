@@ -1,0 +1,58 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: grafana-provisioner-role
+rules:
+  # CRD access
+  - apiGroups: ["grafana.provisioner.io"]
+    resources:
+      - grafanaorganizations
+      - grafanausers
+      - grafanateams
+      - grafanadatasources
+      - grafanadashboardfolders
+      - grafanadashboards
+      - grafanacontactpoints
+      - grafananotificationpolicies
+      - grafanaalertrules
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: ["grafana.provisioner.io"]
+    resources:
+      - grafanaorganizations/status
+      - grafanausers/status
+      - grafanateams/status
+      - grafanadatasources/status
+      - grafanadashboardfolders/status
+      - grafanadashboards/status
+      - grafanacontactpoints/status
+      - grafananotificationpolicies/status
+      - grafanaalertrules/status
+    verbs: ["get", "update", "patch"]
+  - apiGroups: ["grafana.provisioner.io"]
+    resources:
+      - grafanaorganizations/finalizers
+      - grafanausers/finalizers
+      - grafanateams/finalizers
+      - grafanadatasources/finalizers
+      - grafanadashboardfolders/finalizers
+      - grafanadashboards/finalizers
+      - grafanacontactpoints/finalizers
+      - grafananotificationpolicies/finalizers
+      - grafanaalertrules/finalizers
+    verbs: ["update"]
+  # Secrets access (for credentials)
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["get", "list", "watch"]
+  # ConfigMaps access (for dashboard JSON)
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["get", "list", "watch"]
+  # Leader election
+  - apiGroups: ["coordination.k8s.io"]
+    resources: ["leases"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["create", "patch"]

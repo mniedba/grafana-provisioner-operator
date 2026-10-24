@@ -1,0 +1,28 @@
+{{- range .Values.organizations }}
+{{- $orgName := include "grafana-provisioner.sanitize" .name }}
+{{- range .dashboards }}
+apiVersion: grafana.provisioner.io/v1alpha1
+kind: GrafanaDashboard
+metadata:
+  name: {{ include "grafana-provisioner.resourceName" (list $ "GrafanaDashboard" (print (include "grafana-provisioner.sanitize" .name) "-" ($orgName))) | quote }}
+  namespace: {{ $.Values.namespace | quote }}
+  labels:
+    {{- include "grafana-provisioner.labels" $ | nindent 4 }}
+spec:
+  deletionPolicy: {{ .deletionPolicy | default "Delete" | quote }}
+  title: {{ .name | quote }}
+  organizationRef: {{ $orgName | quote }}
+  {{- if .jsonModel }}
+  jsonModel: {{ .jsonModel | toJson }}
+  {{- end }}
+  {{- if .jsonUrl }}
+  jsonUrl: {{ .jsonUrl | quote }}
+  {{- end }}
+  {{- if .configMapRef }}
+  configMapRef:
+    name: {{ .configMapRef.name | quote }}
+    key: {{ .configMapRef.key | quote }}
+  {{- end }}
+---
+{{- end }}
+{{- end }}

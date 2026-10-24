@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-grafana-provisioner
+  namespace: {{ .Values.namespace | quote }}
+  labels:
+    {{- include "grafana-provisioner.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount | toJson }}
+  selector:
+    matchLabels:
+      {{- include "grafana-provisioner.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "grafana-provisioner.selectorLabels" . | nindent 8 }}
+    spec:
+      serviceAccountName: {{ include "grafana-provisioner.serviceAccountName" . | quote }}
+      securityContext:
+        runAsNonRoot: true
+      terminationGracePeriodSeconds: 10
+      containers:
+        - name: manager
+          image: {{ printf "%s:%s" .Values.image.repository .Values.image.tag | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy | quote }}
+          ports:
+            - containerPort: 8081
+              name: health
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8081
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8081
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          env:
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: GRAFANA_URL
+              value: {{ .Values.grafana.url | quote }}
+            - name: ENABLE_LEADER_ELECTION
+              value: {{ .Values.leaderElection | quote }}
+            {{- if .Values.grafana.adminCredentialsSecret.name }}
+            - name: GRAFANA_CREDENTIALS_SECRET
+              value: {{ .Values.grafana.adminCredentialsSecret.name | quote }}
+            - name: GRAFANA_CREDENTIALS_NAMESPACE
+              value: {{ .Values.namespace | quote }}
+            - name: GRAFANA_CREDENTIALS_USERNAME_KEY
+              value: {{ .Values.grafana.adminCredentialsSecret.usernameKey | quote }}
+            - name: GRAFANA_CREDENTIALS_PASSWORD_KEY
+              value: {{ .Values.grafana.adminCredentialsSecret.passwordKey | quote }}
+            {{- else if and .Values.grafana.adminUsername .Values.grafana.adminPassword }}
+            - name: GRAFANA_CREDENTIALS_SECRET
+              value: {{ include "grafana-provisioner.credentialsSecretName" . | quote }}
+            - name: GRAFANA_CREDENTIALS_NAMESPACE
+              value: {{ .Values.namespace | quote }}
+            - name: GRAFANA_CREDENTIALS_USERNAME_KEY
+              value: username
+            - name: GRAFANA_CREDENTIALS_PASSWORD_KEY
+              value: password
+            {{- end }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]

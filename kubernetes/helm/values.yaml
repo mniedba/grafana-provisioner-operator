@@ -1,0 +1,211 @@
+# Operator configuration
+replicaCount: 1
+
+image:
+  repository: grafana-provisioner
+  tag: latest
+  pullPolicy: IfNotPresent
+
+# Grafana connection configuration
+grafana:
+  url: "http://grafana.monitoring.svc:3000"
+  # Option 1: Reference an existing Kubernetes secret containing admin credentials
+  adminCredentialsSecret:
+    name: ""
+    usernameKey: "username"
+    passwordKey: "password"
+  # Option 2: Inline credentials (the chart will create a Secret for you)
+  adminUsername: ""
+  adminPassword: ""
+
+# Namespace where the operator and CRs will be deployed
+namespace: grafana-provisioner
+
+# Enable leader election for HA deployments
+leaderElection: true
+
+# Resource requests/limits for the operator pod
+resources:
+  limits:
+    cpu: 500m
+    memory: 128Mi
+  requests:
+    cpu: 10m
+    memory: 64Mi
+
+serviceAccount:
+  create: true
+  name: grafana-provisioner
+
+# ============================================================================
+# Grafana Resources Configuration
+# Define all Grafana resources below. The Helm chart will generate the
+# appropriate CRs for the operator to reconcile.
+# ============================================================================
+
+# Users are global Grafana identities defined once here, regardless of how many
+# organizations they belong to. Each user lists its org memberships and role.
+users:
+  []
+  # - email: "dev@example.com"
+  #   name: "Developer"
+  #   login: "dev"               # optional, defaults to email
+  #   isGrafanaAdmin: false      # optional, grants server-admin privileges
+  #   password: ""               # optional; if empty, a random password is
+  #                              # generated and never shown (ideal for SSO users)
+  #   orgs:
+  #     - name: "MyOrg"
+  #       role: "Editor"         # Admin | Editor | Viewer
+  #     - name: "OtherOrg"
+  #       role: "Viewer"
+
+# Optionally append users from an existing ConfigMap. The selected key must
+# contain a YAML array using the same fields as the inline users list above.
+# The ConfigMap must exist before Helm renders the chart. Changes to it are
+# applied the next time helm install/upgrade renders this release.
+usersConfigMapRef:
+  name: ""
+  namespace: "" # optional; defaults to .Values.namespace
+  key: "users.yaml"
+
+organizations:
+  []
+  # - name: "MyOrg"
+  #   teams:
+  #     - name: "Backend"
+  #       email: ""
+  #       members:
+  #         - email: "dev@example.com"
+  #   datasources:
+  #     - name: "Prometheus"
+  #       type: "prometheus"
+  #       url: "http://prometheus:9090"
+  #       access: "proxy"
+  #       isDefault: true
+  #       jsonData: {}
+  #       secureJsonData: {}
+  #
+  #     # Custom HTTP headers (e.g. a tenant/namespace header for isolation on a
+  #     # Thanos or Loki endpoint) are NOT a single field. Grafana stores each
+  #     # header as an indexed pair split across the two maps:
+  #     #
+  #     #   jsonData.httpHeaderName<N>          -> the header name
+  #     #   secureJsonData.httpHeaderValue<N>   -> the header value
+  #     #
+  #     # The <N> suffixes must match, and numbering starts at 1. Both halves are
+  #     # required: the datasource proxy and the "HTTP Headers" section of the
+  #     # datasource page are driven by the httpHeaderName<N> keys in jsonData, so
+  #     # a value placed in secureJsonData under any other key (say
+  #     # `namespace: "monitoring"`) is accepted and stored by Grafana without an
+  #     # error, then never sent and never shown. Values live in secureJsonData
+  #     # because Grafana encrypts them and never reads them back — expect the UI
+  #     # to show "configured" rather than the value itself.
+  #     - name: "Thanos"
+  #       type: "prometheus"
+  #       url: "http://thanos-query.monitoring.svc:9090"
+  #       access: "proxy"
+  #       jsonData:
+  #         manageAlerts: false
+  #         httpHeaderName1: "namespace"
+  #         httpHeaderName2: "X-Scope-OrgID"
+  #       secureJsonData:
+  #         httpHeaderValue1: "monitoring"
+  #         httpHeaderValue2: "tenant-a"
+  #   folders:
+  #     - name: "Services" # Stable chart reference, also the default display title
+  #       # title: "Logs"  # Optional Grafana display title
+  #       # parentPath: ["Services", "Production"] # Existing ancestor titles; no UID lookup needed
+  #       # Optionally override the folder's default permissions. When set, this
+  #       # replaces Grafana's inherited role permissions and cascades to every
+  #       # dashboard inside the folder, so listing only a team restricts the
+  #       # folder and its dashboards to that team (plus organization admins).
+  #       # Each entry sets exactly one grantee (team, user, or built-in role)
+  #       # and an access level of View, Edit, or Admin.
+  #       #
+  #       # Omit the key entirely to leave the folder's permissions alone (a new
+  #       # folder then keeps Grafana's defaults: Viewer can view, Editor can
+  #       # edit). Set it to an empty list — `permissions: []` — to clear every
+  #       # entry, leaving the folder accessible to organization admins only.
+  #       # Removing the key from a folder that previously listed permissions
+  #       # puts the defaults back.
+  #       #
+  #       # `team` takes the team's name as spelled under this org's `teams`;
+  #       # the chart resolves it to the generated GrafanaTeam CR itself, so do
+  #       # not add the organization suffix here.
+  #       permissions:
+  #         - team: "Backend"      # a team defined under this org's `teams`
+  #           level: "Edit"
+  #         - user: "lead@example.com"
+  #           level: "Admin"
+  #         - role: "Viewer"       # built-in org role: Viewer or Editor
+  #           level: "View"
+  #       dashboards:
+  #         - name: "API Overview"
+  #           jsonModel: {}
+  #           # OR
+  #           configMapRef:
+  #             name: "dashboard-configmap"
+  #             key: "dashboard.json"
+  #   contactPoints:
+  #     - name: "slack-alerts"
+  #       type: "slack"
+  #       settings:
+  #         url: "https://hooks.slack.com/..."
+  #       disableResolveMessage: false
+  #     # Sensitive settings (webhook URLs, API tokens) can be sourced from an
+  #     # existing Kubernetes Secret instead of being inlined in values.yaml.
+  #     # Each settingsFrom entry sets one top-level settings field from one
+  #     # Secret key, merged over (and overriding) the inline settings, so the
+  #     # non-sensitive fields stay here and only the secret value lives in the
+  #     # Secret (which must be in the operator's namespace).
+  #     - name: "oncall-webhook"
+  #       type: "webhook"
+  #       settings:
+  #         httpMethod: "POST"
+  #       settingsFrom:
+  #         - targetField: "url"
+  #           secretKeyRef:
+  #             name: "oncall-webhook-secret"
+  #             key: "url"
+  #   notificationPolicies:
+  #     - receiver: "slack-alerts"
+  #       groupBy: ["alertname"]
+  #       groupWait: "30s"
+  #       groupInterval: "5m"
+  #       repeatInterval: "4h"
+  #       routes:
+  #         - receiver: "slack-alerts"
+  #           matchers:
+  #             - label: "severity"
+  #               match: "=~"
+  #               value: "critical|warning"
+  #   alertRules:
+  #     - name: "HighCPU"
+  #       folder: "Services"
+  #       ruleGroup: "cpu-alerts"
+  #       condition: "A"
+  #       for: "5m"
+  #       noDataState: "NoData"
+  #       execErrState: "Alerting"
+  #       labels:
+  #         severity: "critical"
+  #       annotations:
+  #         summary: "CPU usage above 90%"
+  #       data:
+  #         - refId: "A"
+  #           # Reference a datasource defined above by its name; the operator
+  #           # resolves the Grafana-generated UID for you (recommended).
+  #           datasourceRef: "Prometheus"
+  #           # Or pin a raw UID directly (takes precedence over datasourceRef),
+  #           # e.g. for a datasource not managed by this chart:
+  #           # datasourceUid: ""
+  #           model: {}
+  #       # OR use a ConfigMap containing alert rule query data as JSON array:
+  #       # configMapRef:
+  #       #   name: "alertrule-configmap"
+  #       #   key: "alertrule-data.json"
+
+# Every resource entry supports deletionPolicy: Delete (default) or Retain.
+# Confirm the applied-deletion-policy/policy-generation annotations before removing
+# a Retain entry in a later upgrade. Parent organizations and folders also accept
+# allowCascadeDelete: true after review of remaining descendants. See README.

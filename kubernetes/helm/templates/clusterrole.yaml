@@ -1,0 +1,55 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ .Release.Name }}-grafana-provisioner
+  labels:
+    {{- include "grafana-provisioner.labels" . | nindent 4 }}
+rules:
+  - apiGroups: ["grafana.provisioner.io"]
+    resources:
+      - grafanaorganizations
+      - grafanausers
+      - grafanateams
+      - grafanadatasources
+      - grafanadashboardfolders
+      - grafanadashboards
+      - grafanacontactpoints
+      - grafananotificationpolicies
+      - grafanaalertrules
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: ["grafana.provisioner.io"]
+    resources:
+      - grafanaorganizations/status
+      - grafanausers/status
+      - grafanateams/status
+      - grafanadatasources/status
+      - grafanadashboardfolders/status
+      - grafanadashboards/status
+      - grafanacontactpoints/status
+      - grafananotificationpolicies/status
+      - grafanaalertrules/status
+    verbs: ["get", "update", "patch"]
+  - apiGroups: ["grafana.provisioner.io"]
+    resources:
+      - grafanaorganizations/finalizers
+      - grafanausers/finalizers
+      - grafanateams/finalizers
+      - grafanadatasources/finalizers
+      - grafanadashboardfolders/finalizers
+      - grafanadashboards/finalizers
+      - grafanacontactpoints/finalizers
+      - grafananotificationpolicies/finalizers
+      - grafanaalertrules/finalizers
+    verbs: ["update"]
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["coordination.k8s.io"]
+    resources: ["leases"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["create", "patch"]

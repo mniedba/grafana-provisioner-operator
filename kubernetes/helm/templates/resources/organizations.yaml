@@ -1,0 +1,297 @@
+{{- range .Values.organizations }}
+{{- $orgName := include "grafana-provisioner.sanitize" .name }}
+apiVersion: grafana.provisioner.io/v1alpha1
+kind: GrafanaOrganization
+metadata:
+  name: {{ include "grafana-provisioner.resourceName" (list $ "GrafanaOrganization" (print ($orgName))) | quote }}
+  namespace: {{ $.Values.namespace | quote }}
+  labels:
+    {{- include "grafana-provisioner.labels" $ | nindent 4 }}
+spec:
+  deletionPolicy: {{ .deletionPolicy | default "Delete" | quote }}
+  allowCascadeDelete: {{ .allowCascadeDelete | default false | toJson }}
+  name: {{ .name | quote }}
+---
+{{- range .teams }}
+{{- $teamName := include "grafana-provisioner.sanitize" .name }}
+apiVersion: grafana.provisioner.io/v1alpha1
+kind: GrafanaTeam
+metadata:
+  name: {{ include "grafana-provisioner.resourceName" (list $ "GrafanaTeam" (print ($teamName) "-" ($orgName))) | quote }}
+  namespace: {{ $.Values.namespace | quote }}
+  labels:
+    {{- include "grafana-provisioner.labels" $ | nindent 4 }}
+spec:
+  deletionPolicy: {{ .deletionPolicy | default "Delete" | quote }}
+  name: {{ .name | quote }}
+  {{- if .email }}
+  email: {{ .email | quote }}
+  {{- end }}
+  organizationRef: {{ $orgName | quote }}
+  {{- if .members }}
+  members:
+    {{- range .members }}
+    - email: {{ .email | quote }}
+    {{- end }}
+  {{- end }}
+---
+{{- end }}
+{{- range .datasources }}
+apiVersion: grafana.provisioner.io/v1alpha1
+kind: GrafanaDatasource
+metadata:
+  name: {{ include "grafana-provisioner.resourceName" (list $ "GrafanaDatasource" (print (include "grafana-provisioner.sanitize" .name) "-" ($orgName))) | quote }}
+  namespace: {{ $.Values.namespace | quote }}
+  labels:
+    {{- include "grafana-provisioner.labels" $ | nindent 4 }}
+spec:
+  deletionPolicy: {{ .deletionPolicy | default "Delete" | quote }}
+  name: {{ .name | quote }}
+  type: {{ .type | quote }}
+  {{- if .url }}
+  url: {{ .url | quote }}
+  {{- end }}
+  access: {{ .access | default "proxy" | quote }}
+  isDefault: {{ .isDefault | default false | toJson }}
+  {{- if .basicAuth }}
+  basicAuth: {{ .basicAuth | toJson }}
+  {{- end }}
+  {{- if .basicAuthUser }}
+  basicAuthUser: {{ .basicAuthUser | quote }}
+  {{- end }}
+  {{- if .database }}
+  database: {{ .database | quote }}
+  {{- end }}
+  {{- if .jsonData }}
+  jsonData: {{ .jsonData | toJson }}
+  {{- end }}
+  {{- if .secureJsonData }}
+  secureJsonData: {{ .secureJsonData | toJson }}
+  {{- end }}
+  organizationRef: {{ $orgName | quote }}
+---
+{{- end }}
+{{- range .folders }}
+{{- $folderName := include "grafana-provisioner.sanitize" .name }}
+apiVersion: grafana.provisioner.io/v1alpha1
+kind: GrafanaDashboardFolder
+metadata:
+  name: {{ include "grafana-provisioner.resourceName" (list $ "GrafanaDashboardFolder" (print ($folderName) "-" ($orgName))) | quote }}
+  namespace: {{ $.Values.namespace | quote }}
+  labels:
+    {{- include "grafana-provisioner.labels" $ | nindent 4 }}
+spec:
+  deletionPolicy: {{ .deletionPolicy | default "Delete" | quote }}
+  allowCascadeDelete: {{ .allowCascadeDelete | default false | toJson }}
+  title: {{ default .name .title | quote }}
+  {{- if hasKey . "parentPath" }}
+  parentPath: {{ toYaml .parentPath | nindent 4 }}
+  {{- end }}
+  {{- if .uid }}
+  uid: {{ .uid | quote }}
+  {{- end }}
+  organizationRef: {{ $orgName | quote }}
+  {{- if .permissions }}
+  permissions:
+    {{- range .permissions }}
+    - level: {{ .level | quote }}
+      {{- if .team }}
+      teamRef: "{{ include "grafana-provisioner.sanitize" .team }}-{{ $orgName }}"
+      {{- else if .user }}
+      userEmail: {{ .user | quote }}
+      {{- else if .role }}
+      role: {{ .role | quote }}
+      {{- end }}
+    {{- end }}
+  {{- else if kindIs "slice" .permissions }}
+  # An explicitly empty list clears the folder's permissions (admins only). A
+  # folder that omits `permissions` altogether renders no field here at all, which
+  # tells the operator to leave Grafana's permissions untouched.
+  permissions: []
+  {{- end }}
+---
+{{- range .dashboards }}
+apiVersion: grafana.provisioner.io/v1alpha1
+kind: GrafanaDashboard
+metadata:
+  name: {{ include "grafana-provisioner.resourceName" (list $ "GrafanaDashboard" (print (include "grafana-provisioner.sanitize" .name) "-" ($orgName))) | quote }}
+  namespace: {{ $.Values.namespace | quote }}
+  labels:
+    {{- include "grafana-provisioner.labels" $ | nindent 4 }}
+spec:
+  deletionPolicy: {{ .deletionPolicy | default "Delete" | quote }}
+  title: {{ .name | quote }}
+  folderRef: "{{ $folderName }}-{{ $orgName }}"
+  organizationRef: {{ $orgName | quote }}
+  {{- if .jsonModel }}
+  jsonModel: {{ .jsonModel | toJson }}
+  {{- end }}
+  {{- if .jsonUrl }}
+  jsonUrl: {{ .jsonUrl | quote }}
+  {{- end }}
+  {{- if .configMapRef }}
+  configMapRef:
+    name: {{ .configMapRef.name | quote }}
+    key: {{ .configMapRef.key | quote }}
+  {{- end }}
+---
+{{- end }}
+{{- end }}
+{{- range .contactPoints }}
+apiVersion: grafana.provisioner.io/v1alpha1
+kind: GrafanaContactPoint
+metadata:
+  name: {{ include "grafana-provisioner.resourceName" (list $ "GrafanaContactPoint" (print (include "grafana-provisioner.sanitize" .name) "-" ($orgName))) | quote }}
+  namespace: {{ $.Values.namespace | quote }}
+  labels:
+    {{- include "grafana-provisioner.labels" $ | nindent 4 }}
+spec:
+  deletionPolicy: {{ .deletionPolicy | default "Delete" | quote }}
+  name: {{ .name | quote }}
+  type: {{ .type | quote }}
+  {{- if .settings }}
+  settings: {{ .settings | toJson }}
+  {{- end }}
+  {{- if .settingsFrom }}
+  settingsFrom:
+    {{- range .settingsFrom }}
+    - targetField: {{ .targetField | quote }}
+      secretKeyRef:
+        name: {{ .secretKeyRef.name | quote }}
+        key: {{ .secretKeyRef.key | quote }}
+    {{- end }}
+  {{- end }}
+  {{- if .disableResolveMessage }}
+  disableResolveMessage: {{ .disableResolveMessage | toJson }}
+  {{- end }}
+  organizationRef: {{ $orgName | quote }}
+---
+{{- end }}
+{{- range .notificationPolicies }}
+apiVersion: grafana.provisioner.io/v1alpha1
+kind: GrafanaNotificationPolicy
+metadata:
+  name: {{ include "grafana-provisioner.resourceName" (list $ "GrafanaNotificationPolicy" (print (include "grafana-provisioner.sanitize" .receiver) "-policy-" ($orgName))) | quote }}
+  namespace: {{ $.Values.namespace | quote }}
+  labels:
+    {{- include "grafana-provisioner.labels" $ | nindent 4 }}
+spec:
+  deletionPolicy: {{ .deletionPolicy | default "Delete" | quote }}
+  receiver: {{ .receiver | quote }}
+  {{- if .groupBy }}
+  groupBy:
+    {{- range .groupBy }}
+    - {{ . | quote }}
+    {{- end }}
+  {{- end }}
+  {{- if .groupWait }}
+  groupWait: {{ .groupWait | quote }}
+  {{- end }}
+  {{- if .groupInterval }}
+  groupInterval: {{ .groupInterval | quote }}
+  {{- end }}
+  {{- if .repeatInterval }}
+  repeatInterval: {{ .repeatInterval | quote }}
+  {{- end }}
+  {{- if .routes }}
+  routes:
+    {{- range .routes }}
+    - receiver: {{ .receiver | quote }}
+      {{- if .continue }}
+      continue: {{ .continue | toJson }}
+      {{- end }}
+      {{- if .groupBy }}
+      groupBy: {{ .groupBy | toJson }}
+      {{- end }}
+      {{- if .groupWait }}
+      groupWait: {{ .groupWait | quote }}
+      {{- end }}
+      {{- if .groupInterval }}
+      groupInterval: {{ .groupInterval | quote }}
+      {{- end }}
+      {{- if .repeatInterval }}
+      repeatInterval: {{ .repeatInterval | quote }}
+      {{- end }}
+      {{- if .matchers }}
+      matchers:
+        {{- range .matchers }}
+        - label: {{ .label | quote }}
+          match: {{ .match | quote }}
+          value: {{ .value | quote }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+  {{- if .matchers }}
+  matchers:
+    {{- range .matchers }}
+    - label: {{ .label | quote }}
+      match: {{ .match | quote }}
+      value: {{ .value | quote }}
+    {{- end }}
+  {{- end }}
+  organizationRef: {{ $orgName | quote }}
+---
+{{- end }}
+{{- range .alertRules }}
+apiVersion: grafana.provisioner.io/v1alpha1
+kind: GrafanaAlertRule
+metadata:
+  name: {{ include "grafana-provisioner.resourceName" (list $ "GrafanaAlertRule" (print (include "grafana-provisioner.sanitize" .name) "-" ($orgName))) | quote }}
+  namespace: {{ $.Values.namespace | quote }}
+  labels:
+    {{- include "grafana-provisioner.labels" $ | nindent 4 }}
+spec:
+  deletionPolicy: {{ .deletionPolicy | default "Delete" | quote }}
+  title: {{ .name | quote }}
+  folderRef: "{{ include "grafana-provisioner.sanitize" .folder }}-{{ $orgName }}"
+  ruleGroup: {{ .ruleGroup | default "default" | quote }}
+  condition: {{ .condition | quote }}
+  {{- if .for }}
+  for: {{ .for | quote }}
+  {{- end }}
+  noDataState: {{ .noDataState | default "NoData" | quote }}
+  execErrState: {{ .execErrState | default "Alerting" | quote }}
+  {{- if .labels }}
+  labels:
+    {{- range $k, $v := .labels }}
+    {{ $k | quote }}: {{ $v | quote }}
+    {{- end }}
+  {{- end }}
+  {{- if .annotations }}
+  annotations:
+    {{- range $k, $v := .annotations }}
+    {{ $k | quote }}: {{ $v | quote }}
+    {{- end }}
+  {{- end }}
+  {{- if .configMapRef }}
+  configMapRef:
+    name: {{ .configMapRef.name | quote }}
+    key: {{ .configMapRef.key | quote }}
+  {{- end }}
+  {{- if .data }}
+  data:
+    {{- range .data }}
+    - refId: {{ .refId | quote }}
+      {{- if .datasourceUid }}
+      datasourceUid: {{ .datasourceUid | quote }}
+      {{- else if .datasourceRef }}
+      datasourceRef: "{{ include "grafana-provisioner.sanitize" .datasourceRef }}-{{ $orgName }}"
+      {{- end }}
+      {{- if .queryType }}
+      queryType: {{ .queryType | quote }}
+      {{- end }}
+      {{- if .relativeTimeRange }}
+      relativeTimeRange:
+        from: {{ .relativeTimeRange.from | toJson }}
+        to: {{ .relativeTimeRange.to | toJson }}
+      {{- end }}
+      {{- if .model }}
+      model: {{ .model | toJson }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+  organizationRef: {{ $orgName | quote }}
+---
+{{- end }}
+{{- end }}

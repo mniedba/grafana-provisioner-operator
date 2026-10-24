@@ -1,0 +1,35 @@
+# Synthetic data for a disposable cluster. Never use these credentials outside CI.
+namespace: grafana-provisioner-e2e
+grafana:
+  url: http://grafana:3000
+  adminUsername: admin
+  adminPassword: ci-only-password
+image:
+  repository: grafana-provisioner
+  tag: e2e
+  pullPolicy: Never
+resources:
+  limits:
+    cpu: "1"
+    memory: 256Mi
+organizations:
+  - name: CIOrg
+    allowCascadeDelete: true
+    datasources:
+      - name: Prometheus
+        type: prometheus
+        access: proxy
+        url: http://initial.invalid
+        isDefault: true
+    dashboards:
+      - name: General Overview
+        jsonModel:
+          panels: []
+          schemaVersion: 39
+    folders:
+      - name: Services
+        dashboards:
+          - name: Services Overview
+            jsonModel:
+              panels: []
+              schemaVersion: 39

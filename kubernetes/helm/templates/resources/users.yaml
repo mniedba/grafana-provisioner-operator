@@ -1,0 +1,54 @@
+{{- $users := .Values.users | default (list) -}}
+{{- $configMapRef := .Values.usersConfigMapRef | default (dict) -}}
+{{- if $configMapRef.name -}}
+  {{- $namespace := $configMapRef.namespace | default .Values.namespace -}}
+  {{- $key := $configMapRef.key | default "users.yaml" -}}
+  {{- $configMap := lookup "v1" "ConfigMap" $namespace $configMapRef.name -}}
+  {{- if not $configMap -}}
+    {{- fail (printf "users ConfigMap %s/%s was not found" $namespace $configMapRef.name) -}}
+  {{- end -}}
+  {{- $configMapData := get $configMap "data" | default (dict) -}}
+  {{- if not (hasKey $configMapData $key) -}}
+    {{- fail (printf "users ConfigMap %s/%s does not contain key %q" $namespace $configMapRef.name $key) -}}
+  {{- end -}}
+  {{- $users = concat $users (get $configMapData $key | fromYamlArray) -}}
+{{- end -}}
+{{- $seenEmails := dict -}}
+{{- range $users }}
+{{- include "grafana-provisioner.validateUser" . -}}
+{{- $email := required "each Grafana user must define an email" .email -}}
+{{- if hasKey $seenEmails $email -}}
+  {{- fail (printf "duplicate Grafana user email %q across users and usersConfigMapRef" $email) -}}
+{{- end -}}
+{{- $_ := set $seenEmails $email true -}}
+apiVersion: grafana.provisioner.io/v1alpha1
+kind: GrafanaUser
+metadata:
+  name: {{ include "grafana-provisioner.resourceName" (list $ "GrafanaUser" (print (include "grafana-provisioner.sanitize" $email))) | quote }}
+  namespace: {{ $.Values.namespace | quote }}
+  labels:
+    {{- include "grafana-provisioner.labels" $ | nindent 4 }}
+spec:
+  deletionPolicy: {{ .deletionPolicy | default "Delete" | quote }}
+  email: {{ $email | quote }}
+  {{- if .name }}
+  name: {{ .name | quote }}
+  {{- end }}
+  {{- if .login }}
+  login: {{ .login | quote }}
+  {{- end }}
+  {{- if .password }}
+  password: {{ .password | quote }}
+  {{- end }}
+  {{- if .isGrafanaAdmin }}
+  isGrafanaAdmin: {{ .isGrafanaAdmin | toJson }}
+  {{- end }}
+  {{- if .orgs }}
+  orgs:
+    {{- range .orgs }}
+    - organizationRef: "{{ include "grafana-provisioner.sanitize" .name }}"
+      role: {{ .role | default "Viewer" | quote }}
+    {{- end }}
+  {{- end }}
+---
+{{- end }}

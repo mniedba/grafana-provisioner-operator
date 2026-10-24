@@ -1,0 +1,18 @@
+grafana:
+  adminUsername: admin
+  adminPassword: admin
+
+organizations:
+  - name: "MyOrg"
+    dashboards:
+      - name: "General Overview"
+        jsonModel:
+          panels: []
+          schemaVersion: 39
+    folders:
+      - name: "Services"
+        dashboards:
+          - name: "Services Overview"
+            jsonModel:
+              panels: []
+              schemaVersion: 39

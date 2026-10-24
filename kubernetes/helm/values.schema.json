@@ -1,0 +1,700 @@
+{
+  "type": "object",
+  "properties": {
+    "namespace": {
+      "type": "string",
+      "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$",
+      "maxLength": 63
+    },
+    "replicaCount": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "leaderElection": {
+      "type": "boolean"
+    },
+    "users": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "deletionPolicy": {
+            "enum": [
+              "Delete",
+              "Retain"
+            ]
+          },
+          "email": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "login": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "isGrafanaAdmin": {
+            "type": "boolean"
+          },
+          "orgs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "role": {
+                  "enum": [
+                    "Viewer",
+                    "Editor",
+                    "Admin"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "name"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "email"
+        ]
+      }
+    },
+    "usersConfigMapRef": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "namespace": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "organizations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "deletionPolicy": {
+            "enum": [
+              "Delete",
+              "Retain"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "teams": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "deletionPolicy": {
+                  "enum": [
+                    "Delete",
+                    "Retain"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "members": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "email"
+                    ]
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "name"
+              ]
+            }
+          },
+          "datasources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "deletionPolicy": {
+                  "enum": [
+                    "Delete",
+                    "Retain"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "access": {
+                  "enum": [
+                    "proxy",
+                    "direct"
+                  ]
+                },
+                "isDefault": {
+                  "type": "boolean"
+                },
+                "basicAuth": {
+                  "type": "boolean"
+                },
+                "basicAuthUser": {
+                  "type": "string"
+                },
+                "database": {
+                  "type": "string"
+                },
+                "jsonData": {
+                  "type": "object"
+                },
+                "secureJsonData": {
+                  "type": "object"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "type"
+              ]
+            }
+          },
+          "dashboards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "deletionPolicy": {
+                  "enum": [
+                    "Delete",
+                    "Retain"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "jsonModel": {
+                  "type": "object"
+                },
+                "jsonUrl": {
+                  "type": "string"
+                },
+                "configMapRef": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "key": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "name",
+                    "key"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "name"
+              ]
+            }
+          },
+          "folders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "deletionPolicy": {
+                  "enum": [
+                    "Delete",
+                    "Retain"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "dashboards": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "deletionPolicy": {
+                        "enum": [
+                          "Delete",
+                          "Retain"
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "jsonModel": {
+                        "type": "object"
+                      },
+                      "jsonUrl": {
+                        "type": "string"
+                      },
+                      "configMapRef": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "key": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "name",
+                          "key"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "name"
+                    ]
+                  }
+                },
+                "permissions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "level": {
+                        "enum": [
+                          "View",
+                          "Edit",
+                          "Admin"
+                        ]
+                      },
+                      "team": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "user": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "role": {
+                        "enum": [
+                          "Viewer",
+                          "Editor"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "level"
+                    ],
+                    "oneOf": [
+                      {
+                        "required": [
+                          "team"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "user"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "role"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "allowCascadeDelete": {
+                  "type": "boolean"
+                },
+                "uid": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40,
+                  "pattern": "^[a-zA-Z0-9_-]+$"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "parentPath": {
+                  "type": "array",
+                  "maxItems": 64,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "name"
+              ]
+            }
+          },
+          "contactPoints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "deletionPolicy": {
+                  "enum": [
+                    "Delete",
+                    "Retain"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "settings": {
+                  "type": "object"
+                },
+                "disableResolveMessage": {
+                  "type": "boolean"
+                },
+                "settingsFrom": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "targetField": {
+                        "type": "string"
+                      },
+                      "secretKeyRef": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "key": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "name",
+                          "key"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "targetField",
+                      "secretKeyRef"
+                    ]
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "type"
+              ]
+            }
+          },
+          "notificationPolicies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "deletionPolicy": {
+                  "enum": [
+                    "Delete",
+                    "Retain"
+                  ]
+                },
+                "receiver": {
+                  "type": "string"
+                },
+                "matchers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string"
+                      },
+                      "match": {
+                        "enum": [
+                          "=",
+                          "!=",
+                          "=~",
+                          "!~"
+                        ]
+                      },
+                      "value": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "label",
+                      "match",
+                      "value"
+                    ]
+                  }
+                },
+                "routes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "receiver": {
+                        "type": "string"
+                      },
+                      "continue": {
+                        "type": "boolean"
+                      },
+                      "matchers": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "label": {
+                              "type": "string"
+                            },
+                            "match": {
+                              "enum": [
+                                "=",
+                                "!=",
+                                "=~",
+                                "!~"
+                              ]
+                            },
+                            "value": {
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "label",
+                            "match",
+                            "value"
+                          ]
+                        }
+                      },
+                      "groupBy": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "groupWait": {
+                        "type": "string"
+                      },
+                      "groupInterval": {
+                        "type": "string"
+                      },
+                      "repeatInterval": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "groupBy": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "groupWait": {
+                  "type": "string"
+                },
+                "groupInterval": {
+                  "type": "string"
+                },
+                "repeatInterval": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "receiver"
+              ]
+            },
+            "maxItems": 1
+          },
+          "alertRules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "deletionPolicy": {
+                  "enum": [
+                    "Delete",
+                    "Retain"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "folder": {
+                  "type": "string"
+                },
+                "ruleGroup": {
+                  "type": "string"
+                },
+                "condition": {
+                  "type": "string"
+                },
+                "for": {
+                  "type": "string"
+                },
+                "noDataState": {
+                  "type": "string"
+                },
+                "execErrState": {
+                  "type": "string"
+                },
+                "labels": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "annotations": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "data": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "refId": {
+                        "type": "string"
+                      },
+                      "datasourceUid": {
+                        "type": "string"
+                      },
+                      "datasourceRef": {
+                        "type": "string"
+                      },
+                      "queryType": {
+                        "type": "string"
+                      },
+                      "relativeTimeRange": {
+                        "type": "object",
+                        "properties": {
+                          "from": {
+                            "type": "integer"
+                          },
+                          "to": {
+                            "type": "integer"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "from",
+                          "to"
+                        ]
+                      },
+                      "model": {
+                        "type": "object"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "refId"
+                    ]
+                  }
+                },
+                "configMapRef": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "key": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "name",
+                    "key"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "folder",
+                "condition"
+              ]
+            }
+          },
+          "allowCascadeDelete": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ]
+      }
+    },
+    "image": {
+      "type": "object",
+      "properties": {
+        "repository": {
+          "type": "string"
+        },
+        "tag": {
+          "type": "string"
+        },
+        "pullPolicy": {
+          "enum": [
+            "Always",
+            "IfNotPresent",
+            "Never"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

@@ -1,0 +1,189 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      e2e:
+        description: Run the disposable kind and Grafana lifecycle test
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  go:
+    name: Go (${{ matrix.toolchain }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        toolchain: [minimum, stable]
+    env:
+      GOFLAGS: -mod=readonly
+      GOTOOLCHAIN: local
+    steps:
+      - name: Check out the tested commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install minimum Go from go.mod
+        if: matrix.toolchain == 'minimum'
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Install current stable Go
+        if: matrix.toolchain == 'stable'
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: stable
+          check-latest: true
+          cache: false
+      - name: Verify dependencies
+        run: |
+          go mod download
+          go mod verify
+      - name: Static analysis
+        run: go vet ./...
+      - name: Unit and reconciler tests with race detection
+        run: go test -race -count=1 -timeout=10m -coverprofile="$RUNNER_TEMP/coverage.out" ./...
+      - name: Build the operator
+        run: go build -o "$RUNNER_TEMP/manager" ./cmd
+      - name: Coverage summary
+        run: go tool cover -func="$RUNNER_TEMP/coverage.out" >> "$GITHUB_STEP_SUMMARY"
+      - name: Check dependency files were not changed
+        run: git diff --exit-code -- go.mod go.sum
+
+  govulncheck:
+    name: Go vulnerability scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      GOFLAGS: -mod=readonly
+      GOTOOLCHAIN: local
+      CGO_ENABLED: '0'
+      GOOS: linux
+      GOARCH: amd64
+    steps:
+      - name: Check out the tested commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Read production Go version
+        id: production-go
+        run: |
+          python3 - <<'PYTHON'
+          import os, pathlib, re
+          dockerfile = pathlib.Path("Dockerfile").read_text()
+          versions = re.findall(r"^FROM golang:(\d+\.\d+\.\d+)@sha256:[0-9a-f]{64} AS builder$", dockerfile, re.M)
+          if len(versions) != 1:
+              raise SystemExit("Expected one pinned Go builder in Dockerfile")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"version={versions[0]}\n")
+          PYTHON
+      - name: Install production Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: ${{ steps.production-go.outputs.version }}
+          cache: false
+      - name: Install pinned govulncheck
+        run: GOBIN="$RUNNER_TEMP/vuln-bin" go install golang.org/x/vuln/cmd/govulncheck@v1.9.0
+      - name: Verify dependencies
+        run: |
+          go mod download
+          go mod verify
+      # Text output preserves nonzero exits for reachable findings and scan errors.
+      # Reports stay in Actions logs; no repository files or write token needed.
+      - name: Scan production packages
+        run: '"$RUNNER_TEMP/vuln-bin/govulncheck" -show verbose ./...'
+      - name: Check dependency files were not changed
+        if: always()
+        run: git diff --exit-code -- go.mod go.sum
+
+  helm:
+    name: Helm chart
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the tested commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install checksum-verified Helm
+        run: bash hack/ci/setup-helm.sh
+      - name: Install YAML test dependency
+        run: |
+          python3 -m venv "$RUNNER_TEMP/chart-venv"
+          "$RUNNER_TEMP/chart-venv/bin/pip" install --disable-pip-version-check PyYAML==6.0.2
+      - name: Lint the chart and populated fixtures
+        run: |
+          helm lint --strict kubernetes/helm
+          helm lint --strict kubernetes/helm -f kubernetes/helm/tests/general-folder-dashboards-values.yaml
+          helm lint --strict kubernetes/helm -f kubernetes/helm/tests/permissions-values.yaml
+          helm lint --strict kubernetes/helm -f hack/e2e/values.yaml
+      - name: General-folder regression test
+        run: bash kubernetes/helm/tests/test-general-folder-dashboards.sh
+      - name: Validate rendered resources and bundled CRDs
+        run: '"$RUNNER_TEMP/chart-venv/bin/python" hack/verify-chart.py'
+      - name: Validate chart input types and identities
+        run: '"$RUNNER_TEMP/chart-venv/bin/python" hack/verify-chart-inputs.py'
+      - name: Validate newcomer README examples
+        run: '"$RUNNER_TEMP/chart-venv/bin/python" hack/verify-onboarding.py'
+      - name: Check shell syntax
+        run: |
+          for script in kubernetes/helm/tests/test-general-folder-dashboards.sh hack/e2e/run.sh hack/ci/*.sh; do
+            bash -n "$script"
+          done
+
+  e2e:
+    name: Grafana lifecycle (manual)
+    if: github.event_name == 'workflow_dispatch' && inputs.e2e
+    needs: [go, helm]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GRAFANA_IMAGE: grafana/grafana:12.3.6
+      KIND_NODE_IMAGE: kindest/node:v1.34.11@sha256:44e222ee2132dab25ff87301682f89eb82c7880ea3a1bf543bfe9708fd08d67d
+    steps:
+      - name: Check out the tested commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install checksum-verified Helm
+        run: bash hack/ci/setup-helm.sh
+      - name: Install kind
+        run: |
+          mkdir -p "$RUNNER_TEMP/kind-bin"
+          cd "$RUNNER_TEMP/kind-bin"
+          curl --fail --location --retry 3 --max-time 120 -o kind-linux-amd64 https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64
+          curl --fail --location --retry 3 --max-time 120 -o kind-linux-amd64.sha256sum https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64.sha256sum
+          sha256sum --check kind-linux-amd64.sha256sum
+          chmod +x kind-linux-amd64
+          mv kind-linux-amd64 kind
+          echo "$RUNNER_TEMP/kind-bin" >> "$GITHUB_PATH"
+      - name: Install Go for HTTP lifecycle checks
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: stable
+          cache: false
+      - name: User, team, alerting, adoption and retention against disposable Grafana
+        run: |
+          docker pull grafana/grafana:12.3.6
+          bash hack/e2e/real-grafana.sh
+      - name: Create, update, and delete resources against real Grafana
+        run: bash hack/e2e/run.sh

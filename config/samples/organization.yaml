@@ -1,0 +1,145 @@
+apiVersion: grafana.provisioner.io/v1alpha1
+kind: GrafanaOrganization
+metadata:
+  name: sample-org
+  namespace: default
+spec:
+  name: "Sample Organization"
+---
+apiVersion: grafana.provisioner.io/v1alpha1
+kind: GrafanaUser
+metadata:
+  name: sample-user
+  namespace: default
+spec:
+  email: "developer@example.com"
+  name: "Developer"
+  # password omitted on purpose: the operator generates a random, undisclosed
+  # password (suitable for SSO-only users).
+  isGrafanaAdmin: false
+  orgs:
+    - organizationRef: "sample-org"
+      role: "Editor"
+---
+apiVersion: grafana.provisioner.io/v1alpha1
+kind: GrafanaTeam
+metadata:
+  name: sample-team
+  namespace: default
+spec:
+  name: "Backend Team"
+  organizationRef: "sample-org"
+  members:
+    - email: "developer@example.com"
+---
+apiVersion: grafana.provisioner.io/v1alpha1
+kind: GrafanaDatasource
+metadata:
+  name: sample-prometheus
+  namespace: default
+spec:
+  name: "Prometheus"
+  type: "prometheus"
+  url: "http://prometheus:9090"
+  access: "proxy"
+  isDefault: true
+  organizationRef: "sample-org"
+---
+apiVersion: grafana.provisioner.io/v1alpha1
+kind: GrafanaDashboardFolder
+metadata:
+  name: sample-folder
+  namespace: default
+spec:
+  title: "Services"
+  organizationRef: "sample-org"
+---
+apiVersion: grafana.provisioner.io/v1alpha1
+kind: GrafanaDashboard
+metadata:
+  name: sample-dashboard
+  namespace: default
+spec:
+  title: "API Overview"
+  folderRef: "sample-folder"
+  organizationRef: "sample-org"
+  jsonModel:
+    panels: []
+    schemaVersion: 39
+    timezone: "browser"
+---
+apiVersion: grafana.provisioner.io/v1alpha1
+kind: GrafanaContactPoint
+metadata:
+  name: sample-slack
+  namespace: default
+spec:
+  name: "slack-alerts"
+  type: "slack"
+  settings:
+    url: "https://hooks.slack.com/services/xxx/yyy/zzz"
+    channel: "#alerts"
+  organizationRef: "sample-org"
+---
+apiVersion: grafana.provisioner.io/v1alpha1
+kind: GrafanaNotificationPolicy
+metadata:
+  name: sample-policy
+  namespace: default
+spec:
+  receiver: "slack-alerts"
+  groupBy: ["alertname", "namespace"]
+  groupWait: "30s"
+  groupInterval: "5m"
+  repeatInterval: "4h"
+  routes:
+    - receiver: "slack-alerts"
+      matchers:
+        - label: "severity"
+          match: "=~"
+          value: "critical|warning"
+  organizationRef: "sample-org"
+---
+apiVersion: grafana.provisioner.io/v1alpha1
+kind: GrafanaAlertRule
+metadata:
+  name: sample-alert
+  namespace: default
+spec:
+  title: "High CPU Usage"
+  folderRef: "sample-folder"
+  ruleGroup: "cpu-alerts"
+  condition: "B"
+  for: "5m"
+  noDataState: "NoData"
+  execErrState: "Alerting"
+  labels:
+    severity: "critical"
+  annotations:
+    summary: "CPU usage above 90%"
+  data:
+    - refId: "A"
+      # Reference the GrafanaDatasource CR by name; the operator resolves its
+      # Grafana-generated UID so you don't have to look it up by hand.
+      datasourceRef: "sample-prometheus"
+      queryType: ""
+      relativeTimeRange:
+        from: 600
+        to: 0
+      model:
+        expr: "rate(node_cpu_seconds_total{mode=\"idle\"}[5m])"
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: "B"
+      datasourceUid: "-100"
+      queryType: ""
+      relativeTimeRange:
+        from: 0
+        to: 0
+      model:
+        type: "threshold"
+        conditions:
+          - evaluator:
+              type: "lt"
+              params: [0.1]
+  organizationRef: "sample-org"

@@ -1,0 +1,18 @@
+grafana:
+  adminCredentialsSecret:
+    name: existing-grafana-admin
+    usernameKey: login
+    passwordKey: password
+
+organizations:
+  - name: Permissions
+    teams:
+      - name: Backend
+    folders:
+      - name: Default
+      - name: Empty
+        permissions: []
+      - name: Restricted
+        permissions:
+          - team: Backend
+            level: Edit
