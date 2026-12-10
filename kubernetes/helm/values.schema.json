@@ -180,6 +180,68 @@
                 },
                 "secureJsonData": {
                   "type": "object"
+                },
+                "basicAuthUserFrom": {
+                  "type": "object",
+                  "properties": {
+                    "secretKeyRef": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "key": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "name",
+                        "key"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "secretKeyRef"
+                  ]
+                },
+                "secureJsonDataFrom": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "targetField": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "secretKeyRef": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "key": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "name",
+                          "key"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "targetField",
+                      "secretKeyRef"
+                    ]
+                  }
                 }
               },
               "additionalProperties": false,

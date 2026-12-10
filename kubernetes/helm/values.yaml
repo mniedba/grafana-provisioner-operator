@@ -83,7 +83,16 @@ organizations:
   #       access: "proxy"
   #       isDefault: true
   #       jsonData: {}
-  #       secureJsonData: {}
+  #       basicAuth: true
+  #       basicAuthUserFrom:
+  #         secretKeyRef:
+  #           name: prometheus-auth   # Existing Secret in the datasource namespace
+  #           key: username
+  #       secureJsonDataFrom:
+  #         - targetField: basicAuthPassword
+  #           secretKeyRef:
+  #             name: prometheus-auth
+  #             key: password
   #
   #     # Custom HTTP headers (e.g. a tenant/namespace header for isolation on a
   #     # Thanos or Loki endpoint) are NOT a single field. Grafana stores each

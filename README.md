@@ -186,6 +186,46 @@ real-Grafana HTTP and Kubernetes API lifecycle harnesses.
 
 ---
 
+## Datasource credentials from Kubernetes Secrets
+
+Reference an existing Secret in the **same namespace** as the datasource CR.
+For Helm, this example belongs under an entry in `organizations[].datasources`:
+
+```yaml
+- name: Prometheus
+  type: prometheus
+  url: https://prometheus.example.invalid
+  basicAuth: true
+  basicAuthUserFrom:
+    secretKeyRef:
+      name: prometheus-auth
+      key: username
+  secureJsonDataFrom:
+    - targetField: basicAuthPassword
+      secretKeyRef:
+        name: prometheus-auth
+        key: password
+```
+
+For a direct `GrafanaDatasource` CR, use the same fields under `spec` and set
+`organizationRef`. A reference overrides the matching inline value; unrelated
+inline settings remain unchanged. To reference a token or header value, use its
+Grafana plugin's secure key (e.g. `httpHeaderValue1` alongside
+`jsonData.httpHeaderName1`). Values are sent as UTF-8 strings. Grafana encrypts
+secure fields; `basicAuthUser` itself remains visible in Grafana.
+
+Secret changes are reconciled without editing the datasource. If a required
+Secret or key is missing, reconciliation reports `SecretNotReady` and does not
+send a partial update. Existing Grafana credentials are not revoked by deleting
+the Secret reference: rotate or explicitly revoke the credential at its source
+when decommissioning it. Do not grant untrusted writers access to datasource CRs.
+
+For an existing Helm installation, run `make helm-crds-apply` against the intended
+cluster before applying values that use these fields; Helm upgrades do not update
+the installed CRDs. Then deploy an operator image built from the updated source.
+
+---
+
 ## Why this exists
 
 Grafana's own file-based provisioning is one-shot and can't delete or fully

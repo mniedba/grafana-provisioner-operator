@@ -59,6 +59,9 @@ spec:
   {{- if .basicAuthUser }}
   basicAuthUser: {{ .basicAuthUser | quote }}
   {{- end }}
+  {{- with .basicAuthUserFrom }}
+  basicAuthUserFrom: {{ . | toJson }}
+  {{- end }}
   {{- if .database }}
   database: {{ .database | quote }}
   {{- end }}
@@ -67,6 +70,9 @@ spec:
   {{- end }}
   {{- if .secureJsonData }}
   secureJsonData: {{ .secureJsonData | toJson }}
+  {{- end }}
+  {{- with .secureJsonDataFrom }}
+  secureJsonDataFrom: {{ . | toJson }}
   {{- end }}
   organizationRef: {{ $orgName | quote }}
 ---
