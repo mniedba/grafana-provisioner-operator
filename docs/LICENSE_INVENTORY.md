@@ -1,6 +1,6 @@
 # Current Go module and notice inventory
 
-Refreshed 2026-10-24 for the graph after PR #19, with Go **1.27.3** and
+Refreshed 2026-12-10 for the same module graph, with Go **1.27.5** and
 `CGO_ENABLED=0 GOOS=linux GOARCH=amd64`. Source-build minimum: Go **1.26**.
 Apache-2.0 licensing of this repository is unchanged. Engineers build their own
 images; this is not an inventory of a published container image.
@@ -23,7 +23,7 @@ provenance. Review source-specific exceptions and downstream distribution duties
 The [older report](LICENSE_AUDIT.md) remains a dated historical assessment; its
 versions, counts, tool/base-image observations and checks are not current claims.
 Current production updates include x/net v0.60.0, x/text v0.42.0, x/sys v0.48.0,
-x/term v0.46.0, and Go 1.27.3. The four modules retain Go's BSD-style LICENSE
+x/term v0.46.0, and Go 1.27.5. The four modules retain Go's BSD-style LICENSE
 and PATENTS texts. New/changed source attribution is preserved in the bundle.
 No Grafana source/library is linked by the production package traversal.
 
@@ -175,7 +175,7 @@ user-provided configuration and other target platforms require separate review.
 | `google.golang.org/genproto` | `v0.0.0-20230803162519-f966b187b2e5` | graph only | [`LICENSE`](https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20230803162519-f966b187b2e5.zip) |
 | `google.golang.org/genproto/googleapis/api` | `v0.0.0-20230726155614-23370e0ffb3e` | graph only | [`LICENSE`](https://proxy.golang.org/google.golang.org/genproto/googleapis/api/@v/v0.0.0-20230726155614-23370e0ffb3e.zip) |
 | `google.golang.org/genproto/googleapis/rpc` | `v0.0.0-20230822172742-b8732ec3820d` | graph only | [`LICENSE`](https://proxy.golang.org/google.golang.org/genproto/googleapis/rpc/@v/v0.0.0-20230822172742-b8732ec3820d.zip) |
-| `google.golang.org/grpc` | `v1.58.3` | graph only | [Apache-2.0 LICENSE and NOTICE verified upstream](#grpc-v1583-upstream-evidence); module archive not inspected locally |
+| `google.golang.org/grpc` | `v1.58.3` | graph only | [`LICENSE`, `NOTICE.txt`](https://proxy.golang.org/google.golang.org/grpc/@v/v1.58.3.zip) |
 | `google.golang.org/protobuf` | `v1.33.0` | production | [`LICENSE`, `PATENTS`](https://proxy.golang.org/google.golang.org/protobuf/@v/v1.33.0.zip) |
 | `gopkg.in/check.v1` | `v1.0.0-20201130134442-10cb98267c6c` | graph only | [`LICENSE`](https://proxy.golang.org/gopkg.in/check.v1/@v/v1.0.0-20201130134442-10cb98267c6c.zip) |
 | `gopkg.in/inf.v0` | `v0.9.1` | production | [`LICENSE`](https://proxy.golang.org/gopkg.in/inf.v0/@v/v0.9.1.zip) |

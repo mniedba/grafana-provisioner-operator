@@ -5,6 +5,21 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
+// DatasourceBasicAuthUserSource references a basic auth username.
+type DatasourceBasicAuthUserSource struct {
+	// SecretKeyRef points to a key in a Secret in the datasource namespace.
+	SecretKeyRef SecretKeyRef `json:"secretKeyRef"`
+}
+
+// DatasourceSecureFieldSource supplies one top-level secureJsonData field.
+type DatasourceSecureFieldSource struct {
+	// TargetField is the Grafana field name (for example, basicAuthPassword).
+	// +kubebuilder:validation:MinLength=1
+	TargetField string `json:"targetField"`
+	// SecretKeyRef points to a key in a Secret in the datasource namespace.
+	SecretKeyRef SecretKeyRef `json:"secretKeyRef"`
+}
+
 // GrafanaDatasourceSpec defines the desired state of a Grafana Datasource
 type GrafanaDatasourceSpec struct {
 	// DeletionPolicy controls deletion after management ends. Retain must be acknowledged before removing the CR.
@@ -29,6 +44,8 @@ type GrafanaDatasourceSpec struct {
 	BasicAuth bool `json:"basicAuth,omitempty"`
 	// BasicAuthUser is the basic auth username
 	BasicAuthUser string `json:"basicAuthUser,omitempty"`
+	// BasicAuthUserFrom overrides BasicAuthUser with a same-namespace Secret value.
+	BasicAuthUserFrom *DatasourceBasicAuthUserSource `json:"basicAuthUserFrom,omitempty"`
 	// Database is the database name (used by some datasource types)
 	Database string `json:"database,omitempty"`
 	// JSONData contains the datasource-specific configuration
@@ -37,6 +54,10 @@ type GrafanaDatasourceSpec struct {
 	// SecureJSONData contains sensitive datasource configuration
 	// +kubebuilder:pruning:PreserveUnknownFields
 	SecureJSONData *apiextensionsv1.JSON `json:"secureJsonData,omitempty"`
+	// SecureJSONDataFrom overrides matching inline SecureJSONData keys.
+	// +listType=map
+	// +listMapKey=targetField
+	SecureJSONDataFrom []DatasourceSecureFieldSource `json:"secureJsonDataFrom,omitempty"`
 	// OrganizationRef is the name of the GrafanaOrganization CR this datasource belongs to
 	// +kubebuilder:validation:MinLength=1
 	OrganizationRef string `json:"organizationRef"`

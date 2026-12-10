@@ -60,6 +60,29 @@ spec:
               basicAuthUser:
                 description: BasicAuthUser is the basic auth username
                 type: string
+              basicAuthUserFrom:
+                description: BasicAuthUserFrom overrides BasicAuthUser with a same-namespace
+                  Secret value.
+                properties:
+                  secretKeyRef:
+                    description: SecretKeyRef points to a key in a Secret in the datasource
+                      namespace.
+                    properties:
+                      key:
+                        description: Key within the Secret
+                        minLength: 1
+                        type: string
+                      name:
+                        description: Name of the Secret
+                        minLength: 1
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
+                required:
+                - secretKeyRef
+                type: object
               database:
                 description: Database is the database name (used by some datasource
                   types)
@@ -90,6 +113,42 @@ spec:
               secureJsonData:
                 description: SecureJSONData contains sensitive datasource configuration
                 x-kubernetes-preserve-unknown-fields: true
+              secureJsonDataFrom:
+                description: SecureJSONDataFrom overrides matching inline SecureJSONData
+                  keys.
+                items:
+                  description: DatasourceSecureFieldSource supplies one top-level
+                    secureJsonData field.
+                  properties:
+                    secretKeyRef:
+                      description: SecretKeyRef points to a key in a Secret in the
+                        datasource namespace.
+                      properties:
+                        key:
+                          description: Key within the Secret
+                          minLength: 1
+                          type: string
+                        name:
+                          description: Name of the Secret
+                          minLength: 1
+                          type: string
+                      required:
+                      - key
+                      - name
+                      type: object
+                    targetField:
+                      description: TargetField is the Grafana field name (for example,
+                        basicAuthPassword).
+                      minLength: 1
+                      type: string
+                  required:
+                  - secretKeyRef
+                  - targetField
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - targetField
+                x-kubernetes-list-type: map
               type:
                 description: Type is the datasource type (e.g., prometheus, loki,
                   elasticsearch)

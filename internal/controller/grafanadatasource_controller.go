@@ -6,12 +6,15 @@ import (
 	"fmt"
 	"time"
 
+	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/apimachinery/pkg/types"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
+	"sigs.k8s.io/controller-runtime/pkg/handler"
 	"sigs.k8s.io/controller-runtime/pkg/log"
+	"sigs.k8s.io/controller-runtime/pkg/reconcile"
 
 	grafanav1alpha1 "github.com/mniedba/grafana-provisioner-operator/api/v1alpha1"
 	"github.com/mniedba/grafana-provisioner-operator/pkg/grafana"
@@ -86,27 +89,6 @@ func (r *GrafanaDatasourceReconciler) Reconcile(ctx context.Context, req ctrl.Re
 
 	orgID := managed.orgID
 
-	// Compute hash
-	hash, err := ComputeHash(ds.Spec)
-	if err != nil {
-		return ctrl.Result{}, err
-	}
-	if ds.Status.LastSyncedHash == hash && ds.Status.Phase == PhaseSynced && !driftDue(&ds) {
-		return driftResult(&ds), nil
-	}
-	repairMissing, driftErr := checkDriftTarget(ctx, r.GrafanaClient, &ds, managed.binding)
-	if driftErr == errNumericTargetMissing {
-		return missingNumericTarget(ctx, r.Client, &ds)
-	}
-	if driftErr != nil {
-		return ctrl.Result{RequeueAfter: driftInterval}, driftErr
-	}
-	if repairMissing {
-		if err := resetMissingManagedTarget(ctx, r.Client, &ds); err != nil {
-			return ctrl.Result{}, err
-		}
-	}
-
 	// Build request
 	createReq := grafana.CreateDatasourceRequest{
 		Name:          ds.Spec.Name,
@@ -144,6 +126,36 @@ func (r *GrafanaDatasourceReconciler) Reconcile(ctx context.Context, req ctrl.Re
 			return ctrl.Result{}, nil
 		}
 		createReq.SecureJSONData = secureData
+	}
+
+	revisions, err := r.resolveDatasourceSecrets(ctx, &ds, &createReq)
+	if err != nil {
+		ds.Status.Phase = PhaseFailed
+		SetCondition(&ds.Status.Conditions, "Ready", metav1.ConditionFalse, "SecretNotReady", err.Error())
+		if err := updateManagedStatus(ctx, r.Client, &ds); err != nil {
+			return ctrl.Result{}, err
+		}
+		return ctrl.Result{RequeueAfter: 30 * time.Second}, nil
+	}
+
+	hash, err := datasourceSyncHash(ds.Spec, revisions)
+	if err != nil {
+		return ctrl.Result{}, err
+	}
+	if ds.Status.LastSyncedHash == hash && ds.Status.Phase == PhaseSynced && !driftDue(&ds) {
+		return driftResult(&ds), nil
+	}
+	repairMissing, driftErr := checkDriftTarget(ctx, r.GrafanaClient, &ds, managed.binding)
+	if driftErr == errNumericTargetMissing {
+		return missingNumericTarget(ctx, r.Client, &ds)
+	}
+	if driftErr != nil {
+		return ctrl.Result{RequeueAfter: driftInterval}, driftErr
+	}
+	if repairMissing {
+		if err := resetMissingManagedTarget(ctx, r.Client, &ds); err != nil {
+			return ctrl.Result{}, err
+		}
 	}
 
 	// Create or update
@@ -213,7 +225,15 @@ func (r *GrafanaDatasourceReconciler) Reconcile(ctx context.Context, req ctrl.Re
 }
 
 func (r *GrafanaDatasourceReconciler) SetupWithManager(mgr ctrl.Manager) error {
+	if err := mgr.GetFieldIndexer().IndexField(context.Background(), &grafanav1alpha1.GrafanaDatasource{}, datasourceSecretIndex, datasourceSecretNames); err != nil {
+		return err
+	}
 	return ctrl.NewControllerManagedBy(mgr).
 		For(&grafanav1alpha1.GrafanaDatasource{}).
+		Watches(&corev1.Secret{}, handler.EnqueueRequestsFromMapFunc(func(ctx context.Context, obj client.Object) []reconcile.Request {
+			// Field indexes are local to the cache. Reconciliation itself
+			// still uses the uncached client for authoritative reads.
+			return datasourcesReferencingSecret(ctx, mgr.GetCache(), obj)
+		})).
 		Complete(r)
 }

@@ -133,6 +133,15 @@ def main():
     verify_references(e2e)
     require(resource(e2e, "Secret", "chart-test-grafana-credentials")["type"] == "Opaque",
             "Inline credentials Secret is missing")
+    ds_spec = resource(e2e, "GrafanaDatasource", "prometheus-ciorg")["spec"]
+    require(ds_spec["basicAuth"] and ds_spec["basicAuthUserFrom"] ==
+            {"secretKeyRef": {"name": "ci-datasource", "key": "username"}},
+            "Wrong rendered datasource username Secret reference")
+    require(ds_spec["secureJsonDataFrom"] ==
+            [{"targetField": "basicAuthPassword", "secretKeyRef": {"name": "ci-datasource", "key": "password"}}],
+            "Wrong rendered datasource password Secret reference")
+    require("secureJsonData" not in ds_spec and "basicAuthUser" not in ds_spec,
+            "Secret-backed fixture must not render inline credentials")
     print("Helm fixtures, references, permissions, credential modes, and CRD copies passed")
 
 

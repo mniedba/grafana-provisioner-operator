@@ -52,6 +52,9 @@ for attempt in {1..60}; do
   sleep 1
 done
 
+kubectl -n "${namespace}" create secret generic ci-datasource \
+  --from-literal=username=ci-datasource-user --from-literal=password=synthetic-initial-password
+
 helm install ci "${root_dir}/kubernetes/helm" --namespace "${namespace}" \
   -f "${root_dir}/hack/e2e/values.yaml" --wait --timeout 180s
 kubectl wait --for=condition=Established --timeout=60s -f "${root_dir}/config/crd/bases/"
@@ -77,7 +80,7 @@ api() {
     --user admin:ci-only-password --header "X-Grafana-Org-Id: ${org_id}" "http://127.0.0.1:13000$1"
 }
 api "/api/orgs/${org_id}" | jq -e '.name == "CIOrg"' >/dev/null
-api "/api/datasources/uid/${ds_uid}" | jq -e '.url == "http://initial.invalid" and .type == "prometheus" and .jsonData["managed-by"] == "grafana-provisioner"' >/dev/null
+api "/api/datasources/uid/${ds_uid}" | jq -e '.url == "http://initial.invalid" and .type == "prometheus" and .jsonData["managed-by"] == "grafana-provisioner" and .basicAuth and .basicAuthUser == "ci-datasource-user" and .secureJsonFields.basicAuthPassword and (.secureJsonData | not)' >/dev/null
 api "/api/dashboards/uid/${general_uid}" | jq -e '.dashboard.title == "General Overview" and (.meta.folderUid // "") == ""' >/dev/null
 api "/api/dashboards/uid/${dashboard_uid}" | jq -e --arg folder "${folder_uid}" \
   '.dashboard.title == "Services Overview" and .meta.folderUid == $folder and (.dashboard.tags | index("managed-by:grafana-provisioner")) != null' >/dev/null
@@ -100,6 +103,13 @@ wait_updated() {
   echo "Timed out waiting for update: ${resource}" >&2
   return 1
 }
+# Rotate the Secret without changing the GrafanaDatasource spec.
+old_hash="$(kubectl -n "${namespace}" get grafanadatasource prometheus-ciorg -o jsonpath='{.status.lastSyncedHash}')"
+kubectl -n "${namespace}" patch secret ci-datasource --type=merge \
+  -p '{"stringData":{"username":"ci-datasource-rotated","password":"synthetic-rotated-password"}}'
+wait_updated grafanadatasource/prometheus-ciorg "${old_hash}"
+api "/api/datasources/uid/${ds_uid}" | jq -e '.basicAuthUser == "ci-datasource-rotated" and .secureJsonFields.basicAuthPassword and (.secureJsonData | not)' >/dev/null
+
 old_hash="$(kubectl -n "${namespace}" get grafanadatasource prometheus-ciorg -o jsonpath='{.status.lastSyncedHash}')"
 kubectl -n "${namespace}" patch grafanadatasource prometheus-ciorg --type=merge -p '{"spec":{"url":"http://updated.invalid"}}'
 wait_updated grafanadatasource/prometheus-ciorg "${old_hash}"
