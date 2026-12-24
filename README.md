@@ -12,6 +12,94 @@ It targets **Grafana OSS 12.3 and newer** (see
 
 ---
 
+[**Try the quickstart**](#quickstart-try-it-in-a-disposable-cluster) ·
+[Install against existing Grafana](#start-here-build-and-install-your-own-image) ·
+[Compare operators](#how-this-differs-from-the-grafana-operator)
+
+## How this differs from the Grafana Operator
+
+**Choose this project when you already run Grafana OSS and want to manage
+organization-level access and observability configuration together through
+Kubernetes and Helm.** It is an independent project, not a fork of or an
+official Grafana Labs product.
+
+Both projects reconcile Grafana resources from Kubernetes. Their focus differs:
+
+| Area | Grafana Provisioner (this repository) | [Grafana Operator](https://github.com/grafana/grafana-operator) |
+| --- | --- | --- |
+| Grafana installation | Connects to an existing instance; does not install, upgrade, or configure the Grafana server. | Can deploy and configure Grafana instances and also connect to external instances. |
+| Organizations and identities | Dedicated CRDs for organizations, global users, organization memberships and roles, teams, and team memberships. | The documented API does not expose dedicated organization, user, or team CRDs. |
+| Configuration workflow | One organization-oriented Helm values file generates resource CRs; direct CRs are also supported. Dependencies and Grafana-generated identities are resolved by the provisioner. | Resource CRs select Grafana instances by labels; supports targeting multiple instances and advanced dashboard sources. |
+| Observability resources | Datasources, folders with permission lists, dashboards, contact points, notification policies, and individual alert rules. | Supports overlapping observability resources, including folder permissions, datasource secret references and alert rule groups, plus resources such as service accounts, library panels, mute timings and notification templates. |
+| Ownership | Matching existing resources can be adopted by name (accounting for organization and folder context); durable claims guard against competing owners within this operator's authority. Explicit retention workflow is available. | Has its own reconciliation and resource lifecycle model. Its CRs are not interchangeable with this project's CRs. |
+| Authentication | Server-admin Basic Auth to support organization and global-user operations; Secret-backed credentials reload before requests. | External instances support Basic Auth and service account tokens, depending on the required operations. |
+| Distribution | Source and Helm chart; build your own operator image. | Published installation artifacts and established documentation. |
+
+Sources for the upstream side: [upstream API reference](https://grafana.github.io/grafana-operator/docs/api/),
+[external instance configuration](https://grafana.github.io/grafana-operator/docs/examples/grafana/external_grafana/readme/),
+and [upstream README](https://github.com/grafana/grafana-operator).
+Comparison checked December 2026 against the published documentation, not a
+complete feature or performance benchmark. Upstream also supports
+[generic Grafana manifests](https://grafana.github.io/grafana-operator/docs/examples/manifests/);
+absence of a dedicated CRD does not imply that no other workflow is possible.
+
+For example, a platform team could define organizations for different business
+units, their users' organization roles and team memberships, and organization-local
+dashboards, datasources and folder access in one reviewed configuration. See
+[Custom Resources](#custom-resources) and [the example Helm values](kubernetes/helm/values.yaml).
+This automates access-management workflows using Grafana OSS APIs without
+requiring an Enterprise license for those supported operations. It does not add
+Enterprise RBAC or datasource permissions, and it does not configure SSO.
+Grafana organizations are not a substitute for a security boundary between
+mutually untrusted tenants.
+
+**Important:** use one management authority per resource, especially when
+adopting existing objects. Declared objects default to deletion when their CRs
+are removed. Review the [ownership model](#ownership-model) and
+[Retain detach procedure](#detach-without-deleting-two-separate-upgrades) before
+using this operator on an existing environment.
+
+## Quickstart: try it in a disposable cluster
+
+The shortest end-to-end evaluation path is the included integration harness.
+It runs a real Grafana instance and exercises the operator with synthetic
+configuration; no existing Grafana credentials or registry are needed.
+
+**Prerequisites:** a Linux/amd64 environment (or compatible Docker setup), Bash,
+Git, Docker with a running daemon, kind, kubectl, Helm, curl and jq. Ensure
+localhost port 13000 is available. The first run pulls images and builds the
+operator, so allow extra time rather than expecting an instant install.
+
+Review the [test script](hack/e2e/run.sh) and
+[synthetic values](hack/e2e/values.yaml) before running it:
+
+```bash
+git clone https://github.com/mniedba/grafana-provisioner-operator.git
+cd grafana-provisioner-operator
+E2E_ALLOW_LOCAL=1 bash hack/e2e/run.sh
+```
+
+The harness uses a temporary kubeconfig, creates a fresh kind cluster, builds
+and loads the operator image, and verifies organization, datasource, folder and
+dashboard reconciliation against Grafana. It also checks Secret rotation,
+updates, invalid CR admission and deletion. The expected success message is:
+
+```text
+Real Grafana creation, update, General/folder placement, CRD admission, and finalizer deletion passed
+```
+
+The temporary cluster is deleted when the harness exits. This is an evaluation
+test, not a persistent installation or a connection to a production Grafana.
+Read [Testing](#testing) for other verification options.
+
+**Ready to install against your existing Grafana?** Follow the
+[installation guide below](#start-here-build-and-install-your-own-image).
+Use a reviewed image tag, an existing admin-credential Secret and initially
+empty resource lists; then add a reviewed declaration and verify both its
+`Synced` status and the Grafana-side result before managing real resources.
+
+---
+
 ## Start here: build and install your own image
 
 This repository supplies source and a Helm chart, **not an official prebuilt
@@ -228,11 +316,11 @@ the installed CRDs. Then deploy an operator image built from the updated source.
 
 ## Why this exists
 
-Grafana's own file-based provisioning is one-shot and can't delete or fully
-reconcile resources, and managing Grafana through the UI doesn't fit a GitOps
-workflow. This operator treats Grafana resources as Kubernetes objects so they
-can be version-controlled, reviewed, and continuously reconciled like everything
-else in a cluster.
+Grafana's [built-in file provisioning](https://grafana.com/docs/grafana/latest/administration/provisioning/)
+supports updates and deletion for some resources, including dashboards and
+datasources. This operator instead treats the supported Grafana resources,
+including organizations and identities, as Kubernetes objects that can be
+version-controlled, reviewed, and continuously reconciled through Grafana's API.
 
 ### Core principles
 
