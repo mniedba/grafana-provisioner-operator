@@ -1,6 +1,6 @@
 # Current Go module and notice inventory
 
-Refreshed 2026-12-10 for the same module graph, with Go **1.27.5** and
+Refreshed 2026-12-23 for the updated module graph, with Go **1.27.5** and
 `CGO_ENABLED=0 GOOS=linux GOARCH=amd64`. Source-build minimum: Go **1.26**.
 Apache-2.0 licensing of this repository is unchanged. Engineers build their own
 images; this is not an inventory of a published container image.
@@ -22,8 +22,8 @@ provenance. Review source-specific exceptions and downstream distribution duties
 
 The [older report](LICENSE_AUDIT.md) remains a dated historical assessment; its
 versions, counts, tool/base-image observations and checks are not current claims.
-Current production updates include x/net v0.60.0, x/text v0.42.0, x/sys v0.48.0,
-x/term v0.46.0, and Go 1.27.5. The four modules retain Go's BSD-style LICENSE
+Current production updates include x/net v0.64.0, x/text v0.44.0, x/sys v0.50.0,
+x/term v0.48.0, and Go 1.27.5. The four modules retain Go's BSD-style LICENSE
 and PATENTS texts. New/changed source attribution is preserved in the bundle.
 No Grafana source/library is linked by the production package traversal.
 
@@ -158,17 +158,17 @@ user-provided configuration and other target platforms require separate review.
 | `go.uber.org/goleak` | `v1.3.0` | graph only | [`LICENSE`](https://proxy.golang.org/go.uber.org/goleak/@v/v1.3.0.zip) |
 | `go.uber.org/multierr` | `v1.11.0` | production | [`LICENSE.txt`](https://proxy.golang.org/go.uber.org/multierr/@v/v1.11.0.zip) |
 | `go.uber.org/zap` | `v1.26.0` | production | [`LICENSE.txt`](https://proxy.golang.org/go.uber.org/zap/@v/v1.26.0.zip) |
-| `golang.org/x/crypto` | `v0.57.0` | graph only | [`LICENSE`, `PATENTS`](https://proxy.golang.org/golang.org/x/crypto/@v/v0.57.0.zip) |
+| `golang.org/x/crypto` | `v0.60.0` | graph only | [`LICENSE`, `PATENTS`](https://proxy.golang.org/golang.org/x/crypto/@v/v0.60.0.zip) |
 | `golang.org/x/exp` | `v0.0.0-20220722155223-a9213eeb770e` | production | [`LICENSE`, `PATENTS`](https://proxy.golang.org/golang.org/x/exp/@v/v0.0.0-20220722155223-a9213eeb770e.zip) |
-| `golang.org/x/mod` | `v0.41.0` | graph only | [`LICENSE`, `PATENTS`](https://proxy.golang.org/golang.org/x/mod/@v/v0.41.0.zip) |
-| `golang.org/x/net` | `v0.60.0` | production | [`LICENSE`, `PATENTS`](https://proxy.golang.org/golang.org/x/net/@v/v0.60.0.zip) |
+| `golang.org/x/mod` | `v0.42.0` | graph only | [`LICENSE`, `PATENTS`](https://proxy.golang.org/golang.org/x/mod/@v/v0.42.0.zip) |
+| `golang.org/x/net` | `v0.64.0` | production | [`LICENSE`, `PATENTS`](https://proxy.golang.org/golang.org/x/net/@v/v0.64.0.zip) |
 | `golang.org/x/oauth2` | `v0.12.0` | production | [`LICENSE`](https://proxy.golang.org/golang.org/x/oauth2/@v/v0.12.0.zip) |
-| `golang.org/x/sync` | `v0.23.0` | graph only | [`LICENSE`, `PATENTS`](https://proxy.golang.org/golang.org/x/sync/@v/v0.23.0.zip) |
-| `golang.org/x/sys` | `v0.48.0` | production | [`LICENSE`, `PATENTS`](https://proxy.golang.org/golang.org/x/sys/@v/v0.48.0.zip) |
-| `golang.org/x/term` | `v0.46.0` | production | [`LICENSE`, `PATENTS`](https://proxy.golang.org/golang.org/x/term/@v/v0.46.0.zip) |
-| `golang.org/x/text` | `v0.42.0` | production | [`LICENSE`, `PATENTS`](https://proxy.golang.org/golang.org/x/text/@v/v0.42.0.zip) |
+| `golang.org/x/sync` | `v0.25.0` | graph only | [`LICENSE`, `PATENTS`](https://proxy.golang.org/golang.org/x/sync/@v/v0.25.0.zip) |
+| `golang.org/x/sys` | `v0.50.0` | production | [`LICENSE`, `PATENTS`](https://proxy.golang.org/golang.org/x/sys/@v/v0.50.0.zip) |
+| `golang.org/x/term` | `v0.48.0` | production | [`LICENSE`, `PATENTS`](https://proxy.golang.org/golang.org/x/term/@v/v0.48.0.zip) |
+| `golang.org/x/text` | `v0.44.0` | production | [`LICENSE`, `PATENTS`](https://proxy.golang.org/golang.org/x/text/@v/v0.44.0.zip) |
 | `golang.org/x/time` | `v0.3.0` | production | [`LICENSE`, `PATENTS`](https://proxy.golang.org/golang.org/x/time/@v/v0.3.0.zip) |
-| `golang.org/x/tools` | `v0.49.0` | graph only | [`LICENSE`, `PATENTS`](https://proxy.golang.org/golang.org/x/tools/@v/v0.49.0.zip) |
+| `golang.org/x/tools` | `v0.52.0` | graph only | [`LICENSE`, `PATENTS`](https://proxy.golang.org/golang.org/x/tools/@v/v0.52.0.zip) |
 | `golang.org/x/xerrors` | `v0.0.0-20220907171357-04be3eba64a2` | graph only | [`LICENSE`, `PATENTS`](https://proxy.golang.org/golang.org/x/xerrors/@v/v0.0.0-20220907171357-04be3eba64a2.zip) |
 | `gomodules.xyz/jsonpatch/v2` | `v2.4.0` | production | [`LICENSE`](https://proxy.golang.org/gomodules.xyz/jsonpatch/v2/@v/v2.4.0.zip) |
 | `google.golang.org/appengine` | `v1.6.7` | graph only | [`LICENSE`](https://proxy.golang.org/google.golang.org/appengine/@v/v1.6.7.zip) |

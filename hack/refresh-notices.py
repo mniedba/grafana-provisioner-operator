@@ -107,7 +107,7 @@ for p in packages:
             for block in re.findall(r"(?m)(?://[^\n]*(?:\n|$))+|/\*[\s\S]*?\*/", header):
                 if marker.search(block):
                     add(component, path.relative_to(directory).as_posix(), block, "N")
-lines = ["# Third-party notices", "", "The project supplies Apache-2.0 source and a Helm chart; engineers build their own", "operator images. Third-party material retains its own licenses. Preserve this", "file and `LICENSE` with redistributed operator binaries.", "", "Current scope: Go **1.27.5**, `CGO_ENABLED=0 GOOS=linux GOARCH=amd64`, `./cmd`,", "refreshed 2026-12-10. Module versions come from the selected graph; production", "packages come from `go list -deps`. Full named legal documents from production", "modules and attribution-bearing leading comments from selected source files are", "retained below, deduplicating identical text (trailing whitespace normalized). Module-wide texts may cover optional", "subcomponents not linked into this build. This inventory is not a provenance or", "legal compatibility guarantee. Recheck for other platforms, tags or toolchains.", "", "Generated CRDs retain Kubernetes metadata descriptions from", "`k8s.io/apimachinery v0.30.1` (Copyright 2015 The Kubernetes Authors). The Helm", "chart includes its own license/notices. Container base-image packages and", "user-supplied dashboards have separate obligations; this bundle does not cover", "or certify them. No official prebuilt operator image is distributed.", "", "See [current module inventory](docs/LICENSE_INVENTORY.md) and the explicitly", "historical [2026-10-22 report](docs/LICENSE_AUDIT.md). Regenerate using", "`python3 hack/refresh-notices.py` with the production Go toolchain and verified", "module sources already installed. The generator does not download sources.", "", "## Component index", "", "| Component | Source | Full documents and source notices |", "| --- | --- | --- |"]
+lines = ["# Third-party notices", "", "The project supplies Apache-2.0 source and a Helm chart; engineers build their own", "operator images. Third-party material retains its own licenses. Preserve this", "file and `LICENSE` with redistributed operator binaries.", "", "Current scope: Go **1.27.5**, `CGO_ENABLED=0 GOOS=linux GOARCH=amd64`, `./cmd`,", "refreshed 2026-12-23. Module versions come from the selected graph; production", "packages come from `go list -deps`. Full named legal documents from production", "modules and attribution-bearing leading comments from selected source files are", "retained below, deduplicating identical text (trailing whitespace normalized). Module-wide texts may cover optional", "subcomponents not linked into this build. This inventory is not a provenance or", "legal compatibility guarantee. Recheck for other platforms, tags or toolchains.", "", "Generated CRDs retain Kubernetes metadata descriptions from", "`k8s.io/apimachinery v0.30.1` (Copyright 2015 The Kubernetes Authors). The Helm", "chart includes its own license/notices. Container base-image packages and", "user-supplied dashboards have separate obligations; this bundle does not cover", "or certify them. No official prebuilt operator image is distributed.", "", "See [current module inventory](docs/LICENSE_INVENTORY.md) and the explicitly", "historical [2026-10-22 report](docs/LICENSE_AUDIT.md). Regenerate using", "`python3 hack/refresh-notices.py` with the production Go toolchain and verified", "module sources already installed. The generator does not download sources.", "", "## Component index", "", "| Component | Source | Full documents and source notices |", "| --- | --- | --- |"]
 for component, _, url in sorted(components.values()):
     refs = ", ".join(f"[{k}](#{k.lower()})" for k in sorted(component_refs.get(component, [])))
     if not refs:
@@ -122,7 +122,7 @@ for key, entry in sorted(texts.items()):
 Path("THIRD_PARTY_NOTICES.md").write_text("\n".join(lines) + "\n")
 intro = f'''# Current Go module and notice inventory
 
-Refreshed 2026-12-10 for the same module graph, with Go **1.27.5** and
+Refreshed 2026-12-23 for the updated module graph, with Go **1.27.5** and
 `CGO_ENABLED=0 GOOS=linux GOARCH=amd64`. Source-build minimum: Go **1.26**.
 Apache-2.0 licensing of this repository is unchanged. Engineers build their own
 images; this is not an inventory of a published container image.
@@ -144,8 +144,8 @@ provenance. Review source-specific exceptions and downstream distribution duties
 
 The [older report](LICENSE_AUDIT.md) remains a dated historical assessment; its
 versions, counts, tool/base-image observations and checks are not current claims.
-Current production updates include x/net v0.60.0, x/text v0.42.0, x/sys v0.48.0,
-x/term v0.46.0, and Go 1.27.5. The four modules retain Go's BSD-style LICENSE
+Current production updates include x/net v0.64.0, x/text v0.44.0, x/sys v0.50.0,
+x/term v0.48.0, and Go 1.27.5. The four modules retain Go's BSD-style LICENSE
 and PATENTS texts. New/changed source attribution is preserved in the bundle.
 No Grafana source/library is linked by the production package traversal.
 
