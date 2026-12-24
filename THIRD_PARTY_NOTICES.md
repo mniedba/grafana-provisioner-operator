@@ -5,7 +5,7 @@ operator images. Third-party material retains its own licenses. Preserve this
 file and `LICENSE` with redistributed operator binaries.
 
 Current scope: Go **1.27.5**, `CGO_ENABLED=0 GOOS=linux GOARCH=amd64`, `./cmd`,
-refreshed 2026-12-10. Module versions come from the selected graph; production
+refreshed 2026-12-23. Module versions come from the selected graph; production
 packages come from `go list -deps`. Full named legal documents from production
 modules and attribution-bearing leading comments from selected source files are
 retained below, deduplicating identical text (trailing whitespace normalized). Module-wide texts may cover optional
@@ -63,11 +63,11 @@ module sources already installed. The generator does not download sources.
 | `go.uber.org/multierr v1.11.0` | [source](https://proxy.golang.org/go.uber.org/multierr/@v/v1.11.0.zip) | [L-dcdabe03bef2](#l-dcdabe03bef2), [N-3f3dc9b2e95b](#n-3f3dc9b2e95b) |
 | `go.uber.org/zap v1.26.0` | [source](https://proxy.golang.org/go.uber.org/zap/@v/v1.26.0.zip) | [L-7de716e70add](#l-7de716e70add), [N-4adb0ccb75b9](#n-4adb0ccb75b9), [N-4e0141bcb5ab](#n-4e0141bcb5ab), [N-79ec1ceef5af](#n-79ec1ceef5af), [N-a8700f54fd3c](#n-a8700f54fd3c), [N-c928617253de](#n-c928617253de), [N-d683eb4a94f4](#n-d683eb4a94f4), [N-eaaaab1018ed](#n-eaaaab1018ed) |
 | `golang.org/x/exp v0.0.0-20220722155223-a9213eeb770e` | [source](https://proxy.golang.org/golang.org/x/exp/@v/v0.0.0-20220722155223-a9213eeb770e.zip) | [L-2d36597f7117](#l-2d36597f7117), [L-96f408bfae65](#l-96f408bfae65), [N-f479d9e096ea](#n-f479d9e096ea) |
-| `golang.org/x/net v0.60.0` | [source](https://proxy.golang.org/golang.org/x/net/@v/v0.60.0.zip) | [L-911f8f578293](#l-911f8f578293), [L-96f408bfae65](#l-96f408bfae65), [N-07ebeff56362](#n-07ebeff56362), [N-09f01176e627](#n-09f01176e627), [N-0b88c1cf0f4d](#n-0b88c1cf0f4d), [N-1dd06015cb03](#n-1dd06015cb03), [N-b021f840b60b](#n-b021f840b60b), [N-c90d6aff6cd4](#n-c90d6aff6cd4), [N-e1a70b7abe87](#n-e1a70b7abe87), [N-f479d9e096ea](#n-f479d9e096ea) |
+| `golang.org/x/net v0.64.0` | [source](https://proxy.golang.org/golang.org/x/net/@v/v0.64.0.zip) | [L-911f8f578293](#l-911f8f578293), [L-96f408bfae65](#l-96f408bfae65), [N-07ebeff56362](#n-07ebeff56362), [N-09f01176e627](#n-09f01176e627), [N-0b88c1cf0f4d](#n-0b88c1cf0f4d), [N-1dd06015cb03](#n-1dd06015cb03), [N-b021f840b60b](#n-b021f840b60b), [N-c90d6aff6cd4](#n-c90d6aff6cd4), [N-e1a70b7abe87](#n-e1a70b7abe87), [N-f479d9e096ea](#n-f479d9e096ea) |
 | `golang.org/x/oauth2 v0.12.0` | [source](https://proxy.golang.org/golang.org/x/oauth2/@v/v0.12.0.zip) | [L-2d36597f7117](#l-2d36597f7117), [N-07ebeff56362](#n-07ebeff56362), [N-09f01176e627](#n-09f01176e627) |
-| `golang.org/x/sys v0.48.0` | [source](https://proxy.golang.org/golang.org/x/sys/@v/v0.48.0.zip) | [L-911f8f578293](#l-911f8f578293), [L-96f408bfae65](#l-96f408bfae65), [N-07ebeff56362](#n-07ebeff56362), [N-09f01176e627](#n-09f01176e627), [N-0b88c1cf0f4d](#n-0b88c1cf0f4d), [N-1c830a763cea](#n-1c830a763cea), [N-1dd06015cb03](#n-1dd06015cb03), [N-2a80c68726bd](#n-2a80c68726bd), [N-5e1796b49545](#n-5e1796b49545), [N-77991885310f](#n-77991885310f), [N-7e3c3764e54c](#n-7e3c3764e54c), [N-8add579d6381](#n-8add579d6381), [N-9f113c9b4b38](#n-9f113c9b4b38), [N-b021f840b60b](#n-b021f840b60b), [N-bf9da72829bc](#n-bf9da72829bc), [N-c90d6aff6cd4](#n-c90d6aff6cd4), [N-d9a162759d7e](#n-d9a162759d7e), [N-e1a70b7abe87](#n-e1a70b7abe87), [N-f479d9e096ea](#n-f479d9e096ea) |
-| `golang.org/x/term v0.46.0` | [source](https://proxy.golang.org/golang.org/x/term/@v/v0.46.0.zip) | [L-911f8f578293](#l-911f8f578293), [L-96f408bfae65](#l-96f408bfae65), [N-2a80c68726bd](#n-2a80c68726bd), [N-d9a162759d7e](#n-d9a162759d7e), [N-f479d9e096ea](#n-f479d9e096ea) |
-| `golang.org/x/text v0.42.0` | [source](https://proxy.golang.org/golang.org/x/text/@v/v0.42.0.zip) | [L-911f8f578293](#l-911f8f578293), [L-96f408bfae65](#l-96f408bfae65), [N-15cc66b91ac9](#n-15cc66b91ac9), [N-1c830a763cea](#n-1c830a763cea), [N-d9a162759d7e](#n-d9a162759d7e), [N-e1a70b7abe87](#n-e1a70b7abe87) |
+| `golang.org/x/sys v0.50.0` | [source](https://proxy.golang.org/golang.org/x/sys/@v/v0.50.0.zip) | [L-911f8f578293](#l-911f8f578293), [L-96f408bfae65](#l-96f408bfae65), [N-07ebeff56362](#n-07ebeff56362), [N-09f01176e627](#n-09f01176e627), [N-0b88c1cf0f4d](#n-0b88c1cf0f4d), [N-1c830a763cea](#n-1c830a763cea), [N-1dd06015cb03](#n-1dd06015cb03), [N-2a80c68726bd](#n-2a80c68726bd), [N-5e1796b49545](#n-5e1796b49545), [N-77991885310f](#n-77991885310f), [N-7e3c3764e54c](#n-7e3c3764e54c), [N-8add579d6381](#n-8add579d6381), [N-9f113c9b4b38](#n-9f113c9b4b38), [N-b021f840b60b](#n-b021f840b60b), [N-bf9da72829bc](#n-bf9da72829bc), [N-c90d6aff6cd4](#n-c90d6aff6cd4), [N-d9a162759d7e](#n-d9a162759d7e), [N-e1a70b7abe87](#n-e1a70b7abe87), [N-f479d9e096ea](#n-f479d9e096ea) |
+| `golang.org/x/term v0.48.0` | [source](https://proxy.golang.org/golang.org/x/term/@v/v0.48.0.zip) | [L-911f8f578293](#l-911f8f578293), [L-96f408bfae65](#l-96f408bfae65), [N-2a80c68726bd](#n-2a80c68726bd), [N-d9a162759d7e](#n-d9a162759d7e), [N-f479d9e096ea](#n-f479d9e096ea) |
+| `golang.org/x/text v0.44.0` | [source](https://proxy.golang.org/golang.org/x/text/@v/v0.44.0.zip) | [L-911f8f578293](#l-911f8f578293), [L-96f408bfae65](#l-96f408bfae65), [N-15cc66b91ac9](#n-15cc66b91ac9), [N-1c830a763cea](#n-1c830a763cea), [N-d9a162759d7e](#n-d9a162759d7e), [N-e1a70b7abe87](#n-e1a70b7abe87) |
 | `golang.org/x/time v0.3.0` | [source](https://proxy.golang.org/golang.org/x/time/@v/v0.3.0.zip) | [L-2d36597f7117](#l-2d36597f7117), [L-96f408bfae65](#l-96f408bfae65), [N-1c830a763cea](#n-1c830a763cea), [N-8add579d6381](#n-8add579d6381) |
 | `gomodules.xyz/jsonpatch/v2 v2.4.0` | [source](https://proxy.golang.org/gomodules.xyz/jsonpatch/v2/@v/v2.4.0.zip) | [L-a8ad31b1c3f4](#l-a8ad31b1c3f4) |
 | `google.golang.org/protobuf v1.33.0` | [source](https://proxy.golang.org/google.golang.org/protobuf/@v/v1.33.0.zip) | [L-4835612df009](#l-4835612df009), [L-96f408bfae65](#l-96f408bfae65), [N-2a80c68726bd](#n-2a80c68726bd), [N-2f706d67271d](#n-2f706d67271d), [N-8add579d6381](#n-8add579d6381), [N-8f9030ca2521](#n-8f9030ca2521), [N-b021f840b60b](#n-b021f840b60b), [N-bf54618ceab8](#n-bf54618ceab8), [N-c90d6aff6cd4](#n-c90d6aff6cd4) |
@@ -1414,10 +1414,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/net/LICENSE`.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/sys/LICENSE`.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/text/LICENSE`.
-- `golang.org/x/net v0.60.0`: `LICENSE`.
-- `golang.org/x/sys v0.48.0`: `LICENSE`.
-- `golang.org/x/term v0.46.0`: `LICENSE`.
-- `golang.org/x/text v0.42.0`: `LICENSE`.
+- `golang.org/x/net v0.64.0`: `LICENSE`.
+- `golang.org/x/sys v0.50.0`: `LICENSE`.
+- `golang.org/x/term v0.48.0`: `LICENSE`.
+- `golang.org/x/text v0.44.0`: `LICENSE`.
 
 ````text
 Copyright 2009 The Go Authors.
@@ -1457,10 +1457,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/sys/PATENTS`.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/text/PATENTS`.
 - `golang.org/x/exp v0.0.0-20220722155223-a9213eeb770e`: `PATENTS`.
-- `golang.org/x/net v0.60.0`: `PATENTS`.
-- `golang.org/x/sys v0.48.0`: `PATENTS`.
-- `golang.org/x/term v0.46.0`: `PATENTS`.
-- `golang.org/x/text v0.42.0`: `PATENTS`.
+- `golang.org/x/net v0.64.0`: `PATENTS`.
+- `golang.org/x/sys v0.50.0`: `PATENTS`.
+- `golang.org/x/term v0.48.0`: `PATENTS`.
+- `golang.org/x/text v0.44.0`: `PATENTS`.
 - `golang.org/x/time v0.3.0`: `PATENTS`.
 - `google.golang.org/protobuf v1.33.0`: `PATENTS`.
 - `k8s.io/apimachinery v0.30.1`: `third_party/forked/golang/PATENTS`.
@@ -2459,11 +2459,11 @@ limitations under the License.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/crypto/cryptobyte/builder.go`.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/crypto/cryptobyte/string.go`.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/net/http/httpproxy/proxy.go`.
-- `golang.org/x/net v0.60.0`: `http2/ciphers.go`.
+- `golang.org/x/net v0.64.0`: `http2/ciphers.go`.
 - `golang.org/x/oauth2 v0.12.0`: `internal/doc.go`.
-- `golang.org/x/sys v0.48.0`: `unix/dev_linux.go`.
-- `golang.org/x/sys v0.48.0`: `unix/pagesize_unix.go`.
-- `golang.org/x/sys v0.48.0`: `unix/timestruct.go`.
+- `golang.org/x/sys v0.50.0`: `unix/dev_linux.go`.
+- `golang.org/x/sys v0.50.0`: `unix/pagesize_unix.go`.
+- `golang.org/x/sys v0.50.0`: `unix/timestruct.go`.
 
 ````text
 // Copyright 2017 The Go Authors. All rights reserved.
@@ -2574,25 +2574,25 @@ limitations under the License.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/net/http2/hpack/hpack.go`.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/net/http2/hpack/huffman.go`.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/net/http2/hpack/tables.go`.
-- `golang.org/x/net v0.60.0`: `http2/databuffer.go`.
-- `golang.org/x/net v0.60.0`: `http2/errors.go`.
-- `golang.org/x/net v0.60.0`: `http2/flow.go`.
-- `golang.org/x/net v0.60.0`: `http2/frame.go`.
-- `golang.org/x/net v0.60.0`: `http2/gotrack.go`.
-- `golang.org/x/net v0.60.0`: `http2/hpack/encode.go`.
-- `golang.org/x/net v0.60.0`: `http2/hpack/hpack.go`.
-- `golang.org/x/net v0.60.0`: `http2/hpack/huffman.go`.
-- `golang.org/x/net v0.60.0`: `http2/hpack/tables.go`.
-- `golang.org/x/net v0.60.0`: `http2/http2.go`.
-- `golang.org/x/net v0.60.0`: `http2/pipe.go`.
-- `golang.org/x/net v0.60.0`: `http2/write.go`.
+- `golang.org/x/net v0.64.0`: `http2/databuffer.go`.
+- `golang.org/x/net v0.64.0`: `http2/errors.go`.
+- `golang.org/x/net v0.64.0`: `http2/flow.go`.
+- `golang.org/x/net v0.64.0`: `http2/frame.go`.
+- `golang.org/x/net v0.64.0`: `http2/gotrack.go`.
+- `golang.org/x/net v0.64.0`: `http2/hpack/encode.go`.
+- `golang.org/x/net v0.64.0`: `http2/hpack/hpack.go`.
+- `golang.org/x/net v0.64.0`: `http2/hpack/huffman.go`.
+- `golang.org/x/net v0.64.0`: `http2/hpack/tables.go`.
+- `golang.org/x/net v0.64.0`: `http2/http2.go`.
+- `golang.org/x/net v0.64.0`: `http2/pipe.go`.
+- `golang.org/x/net v0.64.0`: `http2/write.go`.
 - `golang.org/x/oauth2 v0.12.0`: `internal/oauth2.go`.
 - `golang.org/x/oauth2 v0.12.0`: `internal/token.go`.
 - `golang.org/x/oauth2 v0.12.0`: `internal/transport.go`.
 - `golang.org/x/oauth2 v0.12.0`: `oauth2.go`.
 - `golang.org/x/oauth2 v0.12.0`: `token.go`.
 - `golang.org/x/oauth2 v0.12.0`: `transport.go`.
-- `golang.org/x/sys v0.48.0`: `unix/fcntl.go`.
+- `golang.org/x/sys v0.50.0`: `unix/fcntl.go`.
 
 ````text
 // Copyright 2014 The Go Authors. All rights reserved.
@@ -2682,12 +2682,12 @@ limitations under the License.
 - `Go standard library go1.27.5`: `src/unique/canonmap.go`.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/crypto/chacha20poly1305/fips140only_go1.26.go`.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/net/dns/dnsmessage/svcb.go`.
-- `golang.org/x/net v0.60.0`: `http2/config_go126.go`.
-- `golang.org/x/net v0.60.0`: `internal/httpcommon/ascii.go`.
-- `golang.org/x/net v0.60.0`: `internal/httpcommon/headermap.go`.
-- `golang.org/x/net v0.60.0`: `internal/httpcommon/request.go`.
-- `golang.org/x/net v0.60.0`: `internal/httpsfv/httpsfv.go`.
-- `golang.org/x/sys v0.48.0`: `unix/auxv.go`.
+- `golang.org/x/net v0.64.0`: `http2/config_go126.go`.
+- `golang.org/x/net v0.64.0`: `internal/httpcommon/ascii.go`.
+- `golang.org/x/net v0.64.0`: `internal/httpcommon/headermap.go`.
+- `golang.org/x/net v0.64.0`: `internal/httpcommon/request.go`.
+- `golang.org/x/net v0.64.0`: `internal/httpsfv/httpsfv.go`.
+- `golang.org/x/sys v0.50.0`: `unix/auxv.go`.
 
 ````text
 // Copyright 2025 The Go Authors. All rights reserved.
@@ -2873,8 +2873,8 @@ limitations under the License.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/text/transform/transform.go`.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/text/unicode/norm/transform.go`.
 - `github.com/evanphx/json-patch/v5 v5.9.0`: `internal/json/fold.go`.
-- `golang.org/x/text v0.42.0`: `transform/transform.go`.
-- `golang.org/x/text v0.42.0`: `unicode/norm/transform.go`.
+- `golang.org/x/text v0.44.0`: `transform/transform.go`.
+- `golang.org/x/text v0.44.0`: `unicode/norm/transform.go`.
 - `k8s.io/apimachinery v0.30.1`: `third_party/forked/golang/json/fields.go`.
 - `sigs.k8s.io/json v0.0.0-20221116044647-bc3834ca7abd`: `internal/golang/encoding/json/fold.go`.
 - `sigs.k8s.io/yaml v1.3.0`: `fields.go`.
@@ -2945,10 +2945,10 @@ limitations under the License.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/text/unicode/bidi/bidi.go`.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/text/unicode/bidi/bracket.go`.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/text/unicode/bidi/core.go`.
-- `golang.org/x/sys v0.48.0`: `unix/constants.go`.
-- `golang.org/x/text v0.42.0`: `unicode/bidi/bidi.go`.
-- `golang.org/x/text v0.42.0`: `unicode/bidi/bracket.go`.
-- `golang.org/x/text v0.42.0`: `unicode/bidi/core.go`.
+- `golang.org/x/sys v0.50.0`: `unix/constants.go`.
+- `golang.org/x/text v0.44.0`: `unicode/bidi/bidi.go`.
+- `golang.org/x/text v0.44.0`: `unicode/bidi/bracket.go`.
+- `golang.org/x/text v0.44.0`: `unicode/bidi/core.go`.
 - `golang.org/x/time v0.3.0`: `rate/rate.go`.
 
 ````text
@@ -2996,15 +2996,15 @@ limitations under the License.
 - `Go standard library go1.27.5`: `src/os/statat_unix.go`.
 - `Go standard library go1.27.5`: `src/runtime/libinit.go`.
 - `Go standard library go1.27.5`: `src/uuid/uuid.go`.
-- `golang.org/x/net v0.60.0`: `http2/client_priority_go127.go`.
-- `golang.org/x/net v0.60.0`: `http2/clientconn.go`.
-- `golang.org/x/net v0.60.0`: `http2/server_common.go`.
-- `golang.org/x/net v0.60.0`: `http2/server_wrap.go`.
-- `golang.org/x/net v0.60.0`: `http2/transport_common.go`.
-- `golang.org/x/net v0.60.0`: `http2/transport_wrap.go`.
-- `golang.org/x/net v0.60.0`: `http2/writesched_common.go`.
-- `golang.org/x/net v0.60.0`: `internal/httpcommon/gzip.go`.
-- `golang.org/x/sys v0.48.0`: `unix/readv_unix.go`.
+- `golang.org/x/net v0.64.0`: `http2/client_priority_go127.go`.
+- `golang.org/x/net v0.64.0`: `http2/clientconn.go`.
+- `golang.org/x/net v0.64.0`: `http2/server_common.go`.
+- `golang.org/x/net v0.64.0`: `http2/server_wrap.go`.
+- `golang.org/x/net v0.64.0`: `http2/transport_common.go`.
+- `golang.org/x/net v0.64.0`: `http2/transport_wrap.go`.
+- `golang.org/x/net v0.64.0`: `http2/writesched_common.go`.
+- `golang.org/x/net v0.64.0`: `internal/httpcommon/gzip.go`.
+- `golang.org/x/sys v0.50.0`: `unix/readv_unix.go`.
 
 ````text
 // Copyright 2026 The Go Authors. All rights reserved.
@@ -3152,11 +3152,11 @@ limitations under the License.
 - `github.com/golang/protobuf v1.5.4`: `proto/registry.go`.
 - `github.com/golang/protobuf v1.5.4`: `proto/wire.go`.
 - `github.com/golang/protobuf v1.5.4`: `proto/wrappers.go`.
-- `golang.org/x/sys v0.48.0`: `unix/fdset.go`.
-- `golang.org/x/sys v0.48.0`: `unix/readdirent_getdents.go`.
-- `golang.org/x/sys v0.48.0`: `unix/sockcmsg_unix_other.go`.
-- `golang.org/x/term v0.46.0`: `term.go`.
-- `golang.org/x/term v0.46.0`: `term_unix.go`.
+- `golang.org/x/sys v0.50.0`: `unix/fdset.go`.
+- `golang.org/x/sys v0.50.0`: `unix/readdirent_getdents.go`.
+- `golang.org/x/sys v0.50.0`: `unix/sockcmsg_unix_other.go`.
+- `golang.org/x/term v0.48.0`: `term.go`.
+- `golang.org/x/term v0.48.0`: `term_unix.go`.
 - `google.golang.org/protobuf v1.33.0`: `encoding/prototext/doc.go`.
 - `google.golang.org/protobuf v1.33.0`: `internal/descopts/options.go`.
 - `google.golang.org/protobuf v1.33.0`: `internal/encoding/messageset/messageset.go`.
@@ -3793,7 +3793,7 @@ limitations under the License.
 
 ### N-5e1796b49545
 
-- `golang.org/x/sys v0.48.0`: `unix/endian_little.go`.
+- `golang.org/x/sys v0.50.0`: `unix/endian_little.go`.
 
 ````text
 // Copyright 2016 The Go Authors. All rights reserved.
@@ -4250,7 +4250,7 @@ limitations under the License.
 - `Go standard library go1.27.5`: `src/sync/runtime.go`.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/crypto/internal/poly1305/poly1305.go`.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/crypto/internal/poly1305/sum_asm.go`.
-- `golang.org/x/sys v0.48.0`: `unix/race0.go`.
+- `golang.org/x/sys v0.50.0`: `unix/race0.go`.
 
 ````text
 // Copyright 2012 The Go Authors. All rights reserved.
@@ -4594,7 +4594,7 @@ limitations under the License.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/sys/cpu/endian_little.go`.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/sys/cpu/runtime_auxv.go`.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/sys/cpu/runtime_auxv_go121.go`.
-- `golang.org/x/sys v0.48.0`: `unix/mremap.go`.
+- `golang.org/x/sys v0.50.0`: `unix/mremap.go`.
 
 ````text
 // Copyright 2023 The Go Authors. All rights reserved.
@@ -4742,7 +4742,7 @@ limitations under the License.
 - `Go standard library go1.27.5`: `src/time/format_rfc3339.go`.
 - `Go standard library go1.27.5`: `src/time/zoneinfo_goroot.go`.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/sys/cpu/parse.go`.
-- `golang.org/x/sys v0.48.0`: `unix/syscall_linux_alarm.go`.
+- `golang.org/x/sys v0.50.0`: `unix/syscall_linux_alarm.go`.
 - `golang.org/x/time v0.3.0`: `rate/sometimes.go`.
 - `google.golang.org/protobuf v1.33.0`: `reflect/protoreflect/value_equal.go`.
 - `k8s.io/kube-openapi v0.0.0-20240228011516-70dd3763d340`: `pkg/internal/third_party/go-json-experiment/json/arshal_any.go`.
@@ -5171,12 +5171,12 @@ limitations under the License.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/net/dns/dnsmessage/message.go`.
 - `github.com/spf13/pflag v1.0.5`: `flag.go`.
 - `github.com/spf13/pflag v1.0.5`: `golangflag.go`.
-- `golang.org/x/sys v0.48.0`: `unix/asm_linux_amd64.s`.
-- `golang.org/x/sys v0.48.0`: `unix/dirent.go`.
-- `golang.org/x/sys v0.48.0`: `unix/syscall.go`.
-- `golang.org/x/sys v0.48.0`: `unix/syscall_linux.go`.
-- `golang.org/x/sys v0.48.0`: `unix/syscall_linux_amd64.go`.
-- `golang.org/x/sys v0.48.0`: `unix/syscall_unix.go`.
+- `golang.org/x/sys v0.50.0`: `unix/asm_linux_amd64.s`.
+- `golang.org/x/sys v0.50.0`: `unix/dirent.go`.
+- `golang.org/x/sys v0.50.0`: `unix/syscall.go`.
+- `golang.org/x/sys v0.50.0`: `unix/syscall_linux.go`.
+- `golang.org/x/sys v0.50.0`: `unix/syscall_linux_amd64.go`.
+- `golang.org/x/sys v0.50.0`: `unix/syscall_unix.go`.
 - `k8s.io/apimachinery v0.30.1`: `third_party/forked/golang/reflect/deep_equal.go`.
 - `k8s.io/utils v0.0.0-20230726121419-3b25d923346b`: `internal/third_party/forked/golang/net/ip.go`.
 - `k8s.io/utils v0.0.0-20230726121419-3b25d923346b`: `internal/third_party/forked/golang/net/parse.go`.
@@ -5374,11 +5374,11 @@ limitations under the License.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.s`.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/sys/cpu/cpu_x86.go`.
 - `github.com/golang/protobuf v1.5.4`: `proto/deprecated.go`.
-- `golang.org/x/net v0.60.0`: `http/httpguts/guts.go`.
-- `golang.org/x/sys v0.48.0`: `unix/affinity_linux.go`.
-- `golang.org/x/sys v0.48.0`: `unix/aliases.go`.
-- `golang.org/x/sys v0.48.0`: `unix/ioctl_unsigned.go`.
-- `golang.org/x/sys v0.48.0`: `unix/syscall_linux_gc.go`.
+- `golang.org/x/net v0.64.0`: `http/httpguts/guts.go`.
+- `golang.org/x/sys v0.50.0`: `unix/affinity_linux.go`.
+- `golang.org/x/sys v0.50.0`: `unix/aliases.go`.
+- `golang.org/x/sys v0.50.0`: `unix/ioctl_unsigned.go`.
+- `golang.org/x/sys v0.50.0`: `unix/syscall_linux_gc.go`.
 - `google.golang.org/protobuf v1.33.0`: `encoding/prototext/decode.go`.
 - `google.golang.org/protobuf v1.33.0`: `encoding/prototext/encode.go`.
 - `google.golang.org/protobuf v1.33.0`: `encoding/protowire/wire.go`.
@@ -7042,7 +7042,7 @@ limitations under the License.
 - `github.com/golang/protobuf v1.5.4`: `proto/properties.go`.
 - `github.com/golang/protobuf v1.5.4`: `proto/text_decode.go`.
 - `github.com/golang/protobuf v1.5.4`: `proto/text_encode.go`.
-- `golang.org/x/sys v0.48.0`: `unix/env_unix.go`.
+- `golang.org/x/sys v0.50.0`: `unix/env_unix.go`.
 - `sigs.k8s.io/json v0.0.0-20221116044647-bc3834ca7abd`: `internal/golang/encoding/json/decode.go`.
 - `sigs.k8s.io/json v0.0.0-20221116044647-bc3834ca7abd`: `internal/golang/encoding/json/encode.go`.
 - `sigs.k8s.io/json v0.0.0-20221116044647-bc3834ca7abd`: `internal/golang/encoding/json/indent.go`.
@@ -7355,8 +7355,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/sys/cpu/cpu_other_x86.go`.
 - `Go standard library go1.27.5`: `src/weak/doc.go`.
 - `Go standard library go1.27.5`: `src/weak/pointer.go`.
-- `golang.org/x/net v0.60.0`: `http2/unencrypted.go`.
-- `golang.org/x/sys v0.48.0`: `unix/vgetrandom_linux.go`.
+- `golang.org/x/net v0.64.0`: `http2/unencrypted.go`.
+- `golang.org/x/sys v0.50.0`: `unix/vgetrandom_linux.go`.
 - `google.golang.org/protobuf v1.33.0`: `internal/editiondefaults/defaults.go`.
 - `google.golang.org/protobuf v1.33.0`: `internal/filedesc/editions.go`.
 
@@ -7688,16 +7688,16 @@ limitations under the License.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/text/unicode/norm/readwriter.go`.
 - `Go standard library go1.27.5`: `src/vendor/golang.org/x/text/unicode/norm/trie.go`.
 - `github.com/evanphx/json-patch/v5 v5.9.0`: `internal/json/tags.go`.
-- `golang.org/x/sys v0.48.0`: `unix/sockcmsg_linux.go`.
-- `golang.org/x/sys v0.48.0`: `unix/sockcmsg_unix.go`.
-- `golang.org/x/term v0.46.0`: `terminal.go`.
-- `golang.org/x/text v0.42.0`: `unicode/norm/composition.go`.
-- `golang.org/x/text v0.42.0`: `unicode/norm/forminfo.go`.
-- `golang.org/x/text v0.42.0`: `unicode/norm/input.go`.
-- `golang.org/x/text v0.42.0`: `unicode/norm/iter.go`.
-- `golang.org/x/text v0.42.0`: `unicode/norm/normalize.go`.
-- `golang.org/x/text v0.42.0`: `unicode/norm/readwriter.go`.
-- `golang.org/x/text v0.42.0`: `unicode/norm/trie.go`.
+- `golang.org/x/sys v0.50.0`: `unix/sockcmsg_linux.go`.
+- `golang.org/x/sys v0.50.0`: `unix/sockcmsg_unix.go`.
+- `golang.org/x/term v0.48.0`: `terminal.go`.
+- `golang.org/x/text v0.44.0`: `unicode/norm/composition.go`.
+- `golang.org/x/text v0.44.0`: `unicode/norm/forminfo.go`.
+- `golang.org/x/text v0.44.0`: `unicode/norm/input.go`.
+- `golang.org/x/text v0.44.0`: `unicode/norm/iter.go`.
+- `golang.org/x/text v0.44.0`: `unicode/norm/normalize.go`.
+- `golang.org/x/text v0.44.0`: `unicode/norm/readwriter.go`.
+- `golang.org/x/text v0.44.0`: `unicode/norm/trie.go`.
 - `sigs.k8s.io/json v0.0.0-20221116044647-bc3834ca7abd`: `internal/golang/encoding/json/tags.go`.
 
 ````text
@@ -7828,15 +7828,15 @@ limitations under the License.
 - `github.com/golang/protobuf v1.5.4`: `ptypes/doc.go`.
 - `github.com/golang/protobuf v1.5.4`: `ptypes/duration.go`.
 - `github.com/golang/protobuf v1.5.4`: `ptypes/timestamp.go`.
-- `golang.org/x/net v0.60.0`: `http/httpguts/httplex.go`.
-- `golang.org/x/net v0.60.0`: `idna/idna.go`.
-- `golang.org/x/net v0.60.0`: `idna/punycode.go`.
-- `golang.org/x/net v0.60.0`: `idna/trie.go`.
-- `golang.org/x/sys v0.48.0`: `unix/bluetooth_linux.go`.
-- `golang.org/x/sys v0.48.0`: `unix/syscall_linux_amd64_gc.go`.
-- `golang.org/x/sys v0.48.0`: `unix/syscall_unix_gc.go`.
-- `golang.org/x/text v0.42.0`: `secure/bidirule/bidirule.go`.
-- `golang.org/x/text v0.42.0`: `unicode/bidi/prop.go`.
+- `golang.org/x/net v0.64.0`: `http/httpguts/httplex.go`.
+- `golang.org/x/net v0.64.0`: `idna/idna.go`.
+- `golang.org/x/net v0.64.0`: `idna/punycode.go`.
+- `golang.org/x/net v0.64.0`: `idna/trie.go`.
+- `golang.org/x/sys v0.50.0`: `unix/bluetooth_linux.go`.
+- `golang.org/x/sys v0.50.0`: `unix/syscall_linux_amd64_gc.go`.
+- `golang.org/x/sys v0.50.0`: `unix/syscall_unix_gc.go`.
+- `golang.org/x/text v0.44.0`: `secure/bidirule/bidirule.go`.
+- `golang.org/x/text v0.44.0`: `unicode/bidi/prop.go`.
 - `sigs.k8s.io/json v0.0.0-20221116044647-bc3834ca7abd`: `internal/golang/encoding/json/tables.go`.
 
 ````text
@@ -8117,12 +8117,12 @@ limitations under the License.
 - `Go standard library go1.27.5`: `src/slices/slices.go`.
 - `Go standard library go1.27.5`: `src/strings/clone.go`.
 - `golang.org/x/exp v0.0.0-20220722155223-a9213eeb770e`: `maps/maps.go`.
-- `golang.org/x/net v0.60.0`: `http2/ascii.go`.
-- `golang.org/x/sys v0.48.0`: `unix/ifreq_linux.go`.
-- `golang.org/x/sys v0.48.0`: `unix/ioctl_linux.go`.
-- `golang.org/x/sys v0.48.0`: `unix/sysvshm_linux.go`.
-- `golang.org/x/sys v0.48.0`: `unix/sysvshm_unix.go`.
-- `golang.org/x/term v0.46.0`: `term_unix_other.go`.
+- `golang.org/x/net v0.64.0`: `http2/ascii.go`.
+- `golang.org/x/sys v0.50.0`: `unix/ifreq_linux.go`.
+- `golang.org/x/sys v0.50.0`: `unix/ioctl_linux.go`.
+- `golang.org/x/sys v0.50.0`: `unix/sysvshm_linux.go`.
+- `golang.org/x/sys v0.50.0`: `unix/sysvshm_unix.go`.
+- `golang.org/x/term v0.48.0`: `term_unix_other.go`.
 - `k8s.io/kube-openapi v0.0.0-20240228011516-70dd3763d340`: `pkg/internal/third_party/go-json-experiment/json/fields.go`.
 
 ````text
